@@ -5,6 +5,12 @@
 .admin-auth h1 em { color:var(--muted); font-weight:500; }
 .admin-auth > p:not(.eyebrow) { max-width:370px; margin:24px 0 30px; color:var(--muted); font-size:14px; line-height:1.6; }
 .admin-auth .auth-form { max-width:380px; }
+.invite-divider { max-width:380px; margin:28px 0 0; border-top:1px solid var(--line); text-align:center; }
+.invite-divider span { position:relative; top:-9px; padding:0 10px; background:var(--paper); color:var(--muted); font:10px "DM Mono",monospace; text-transform:uppercase; }
+.invite-title { margin:0 0 12px; color:var(--ink); font-size:14px; font-weight:600; }
+.invite-form { padding-top:0; }
+.secondary-button { display:inline-flex; align-items:center; gap:10px; margin-top:14px; padding:12px 15px; border:1px solid var(--ink); color:var(--ink); background:transparent; cursor:pointer; font:11px "DM Mono",monospace; }
+.secondary-button:hover { color:var(--white); background:var(--ink); }
 .admin-intro { padding:72px 0 48px; }
 .admin-intro h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
 .admin-intro h1 em { color:var(--muted); font-weight:500; }

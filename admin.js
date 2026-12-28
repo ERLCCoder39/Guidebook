@@ -4,6 +4,11 @@ const adminAuthForm = document.querySelector('#adminAuthForm');
 const adminAuthError = document.querySelector('#adminAuthError');
 const adminEmail = document.querySelector('#adminEmail');
 const adminPassword = document.querySelector('#adminPassword');
+const adminSignupForm = document.querySelector('#adminSignupForm');
+const adminSignupEmail = document.querySelector('#adminSignupEmail');
+const adminSignupPassword = document.querySelector('#adminSignupPassword');
+const adminInviteCode = document.querySelector('#adminInviteCode');
+const adminSignupError = document.querySelector('#adminSignupError');
 const adminWorkspace = document.querySelector('#adminWorkspace');
 const adminForm = document.querySelector('#adminForm');
 const adminQuestion = document.querySelector('#adminQuestion');
@@ -31,8 +36,12 @@ async function getAdminSession() {
 }
 
 async function loadAdminGuide() {
-  const { data: guide, error: guideError } = await adminSupabase.from('guides').select('id').eq('slug', 'main').maybeSingle();
-  if (guideError || !guide) { adminError.textContent = 'The guide could not be loaded.'; return; }
+  const { data: guides, error: guideError } = await adminSupabase.from('guides').select('id').eq('slug', 'main').limit(1);
+  const guide = guides?.[0];
+  if (guideError || !guide) {
+    adminError.textContent = guideError ? `The guide could not be loaded: ${guideError.message}` : 'The guide could not be loaded.';
+    return;
+  }
   adminGuideId = guide.id;
   const { data, error } = await adminSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', adminGuideId).order('sort_order').order('created_at');
   if (error) { adminError.textContent = error.message; return; }
@@ -69,6 +78,36 @@ adminAuthForm.addEventListener('submit', async (event) => {
   if (!await getAdminSession()) {
     await adminSupabase.auth.signOut();
     adminAuthError.textContent = 'This account is not an administrator.';
+    return;
+  }
+  adminAuth.hidden = true;
+  adminWorkspace.hidden = false;
+  await loadAdminGuide();
+});
+
+adminSignupForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  adminSignupError.textContent = '';
+  const { data, error } = await adminSupabase.auth.signUp({
+    email: adminSignupEmail.value.trim(),
+    password: adminSignupPassword.value
+  });
+  if (error) { adminSignupError.textContent = error.message; return; }
+  if (!data.session) {
+    adminSignupError.textContent = 'Account created. Sign in after email confirmation, then claim the invite code.';
+    return;
+  }
+  const { data: claimed, error: claimError } = await adminSupabase.rpc('claim_producer_invite', { invite_code: adminInviteCode.value });
+  if (claimError || claimed !== true) {
+    await adminSupabase.auth.signOut();
+    adminSignupError.textContent = claimError?.message || 'That invite code is not valid.';
+    return;
+  }
+  adminSignupPassword.value = '';
+  adminInviteCode.value = '';
+  if (!await getAdminSession()) {
+    await adminSupabase.auth.signOut();
+    adminSignupError.textContent = 'The account was created, but administrator access could not be confirmed.';
     return;
   }
   adminAuth.hidden = true;

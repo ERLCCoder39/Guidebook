@@ -23,6 +23,15 @@
           <p class="auth-error" id="adminAuthError" role="alert"></p>
           <button class="submit-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
         </form>
+        <div class="invite-divider"><span>or</span></div>
+        <form id="adminSignupForm" class="auth-form invite-form">
+          <p class="invite-title">Create a temporary administrator account</p>
+          <label class="field"><span>Email</span><input id="adminSignupEmail" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Password</span><input id="adminSignupPassword" type="password" minlength="6" autocomplete="new-password" required /></label>
+          <label class="field"><span>Invite code</span><input id="adminInviteCode" type="password" autocomplete="off" required /></label>
+          <p class="auth-error" id="adminSignupError" role="alert"></p>
+          <button class="secondary-button" type="submit">Create account <span aria-hidden="true">↗</span></button>
+        </form>
       </section>
       <div id="adminWorkspace" hidden>
       <section class="admin-intro"><p class="eyebrow">PRIVATE EDITOR</p><h1>Keep the guide<br /><em>up to date.</em></h1><p>Changes made here appear on the public guide for everyone to see.</p></section>
