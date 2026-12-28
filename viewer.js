@@ -5,6 +5,7 @@ const viewerNoResults = document.querySelector('#noResults');
 const viewerShowMore = document.querySelector('#showMore');
 let viewerData = [];
 let viewerShowAll = false;
+const expandedViewerEntries = new Set();
 
 function renderViewerEntries() {
   const keyword = viewerSearch.value.trim().toLowerCase();
@@ -13,10 +14,16 @@ function renderViewerEntries() {
   viewerEntries.replaceChildren();
   visible.forEach((entry, index) => {
     const article = document.createElement('article');
-    article.className = 'qa-entry';
-    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer"><p></p></div></div>`;
+    const isOpen = expandedViewerEntries.has(entry.id);
+    article.className = `qa-entry${isOpen ? ' is-open' : ''}`;
+    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer" ${isOpen ? '' : 'aria-hidden="true"'}><p class="answer-text"></p></div></div><div class="entry-actions"><button class="entry-toggle" type="button" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Hide' : 'Show'} answer">${isOpen ? '−' : '+'}</button></div>`;
     article.querySelector('h3').textContent = entry.question;
-    article.querySelector('p').textContent = entry.answer;
+    article.querySelector('.answer-text').textContent = entry.answer;
+    article.querySelector('.entry-toggle').addEventListener('click', () => {
+      if (expandedViewerEntries.has(entry.id)) expandedViewerEntries.delete(entry.id);
+      else expandedViewerEntries.add(entry.id);
+      renderViewerEntries();
+    });
     viewerEntries.append(article);
   });
   viewerNoResults.hidden = matches.length > 0 || !keyword;
