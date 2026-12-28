@@ -1,0 +1,117 @@
+const adminSupabase = window.guideSupabase;
+const adminAuth = document.querySelector('#adminAuth');
+const adminAuthForm = document.querySelector('#adminAuthForm');
+const adminAuthError = document.querySelector('#adminAuthError');
+const adminEmail = document.querySelector('#adminEmail');
+const adminPassword = document.querySelector('#adminPassword');
+const adminWorkspace = document.querySelector('#adminWorkspace');
+const adminForm = document.querySelector('#adminForm');
+const adminQuestion = document.querySelector('#adminQuestion');
+const adminAnswer = document.querySelector('#adminAnswer');
+const adminEntries = document.querySelector('#adminEntries');
+const adminError = document.querySelector('#adminError');
+const adminCancel = document.querySelector('#adminCancel');
+const adminFormMode = document.querySelector('#adminFormMode');
+const adminSubmit = document.querySelector('#adminSubmit');
+let adminGuideId = null;
+let adminEditingId = null;
+let adminData = [];
+let adminUser = null;
+
+async function getAdminSession() {
+  const { data: { user } } = await adminSupabase.auth.getUser();
+  adminUser = user || null;
+  if (!adminUser) return false;
+  const { data: profile } = await adminSupabase.from('profiles').select('role').eq('id', adminUser.id).maybeSingle();
+  return profile?.role === 'producer';
+}
+
+async function loadAdminGuide() {
+  const { data: guide, error: guideError } = await adminSupabase.from('guides').select('id').eq('slug', 'main').maybeSingle();
+  if (guideError || !guide) { adminError.textContent = 'The guide could not be loaded.'; return; }
+  adminGuideId = guide.id;
+  const { data, error } = await adminSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', adminGuideId).order('sort_order').order('created_at');
+  if (error) { adminError.textContent = error.message; return; }
+  adminData = data || [];
+  renderAdminEntries();
+}
+
+function renderAdminEntries() {
+  adminEntries.replaceChildren();
+  adminData.forEach((entry, index) => {
+    const item = document.createElement('article');
+    item.className = 'admin-entry';
+    item.dataset.id = entry.id;
+    item.innerHTML = `<div><h3>${String(index + 1).padStart(2, '0')} · </h3><p></p></div><div class="admin-entry-actions"><button class="admin-edit" type="button">edit</button><button class="admin-delete" type="button">delete</button></div>`;
+    item.querySelector('h3').append(document.createTextNode(entry.question));
+    item.querySelector('p').textContent = entry.answer;
+    adminEntries.append(item);
+  });
+}
+
+function resetAdminForm() {
+  adminEditingId = null;
+  adminForm.reset();
+  adminFormMode.textContent = 'NEW ENTRY';
+  adminSubmit.innerHTML = 'Publish answer <span aria-hidden="true">↗</span>';
+}
+
+adminAuthForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  adminAuthError.textContent = '';
+  const { error } = await adminSupabase.auth.signInWithPassword({ email: adminEmail.value.trim(), password: adminPassword.value });
+  if (error) { adminAuthError.textContent = 'That email or password could not be verified.'; return; }
+  adminPassword.value = '';
+  if (!await getAdminSession()) {
+    await adminSupabase.auth.signOut();
+    adminAuthError.textContent = 'This account is not an administrator.';
+    return;
+  }
+  adminAuth.hidden = true;
+  adminWorkspace.hidden = false;
+  await loadAdminGuide();
+});
+
+adminForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const question = adminQuestion.value.trim();
+  const answer = adminAnswer.value.trim();
+  if (!question || !answer || !adminGuideId) return;
+  const query = adminEditingId
+    ? adminSupabase.from('qa_entries').update({ question, answer }).eq('id', adminEditingId).eq('guide_id', adminGuideId)
+    : adminSupabase.from('qa_entries').insert({ guide_id: adminGuideId, question, answer, created_by: adminUser.id, sort_order: adminData.length });
+  const { error } = await query;
+  if (error) { adminError.textContent = error.message; return; }
+  adminError.textContent = '';
+  resetAdminForm();
+  await loadAdminGuide();
+});
+
+adminEntries.addEventListener('click', async (event) => {
+  const item = event.target.closest('.admin-entry');
+  if (!item) return;
+  const entry = adminData.find((candidate) => candidate.id === item.dataset.id);
+  if (event.target.closest('.admin-edit')) {
+    adminEditingId = entry.id;
+    adminQuestion.value = entry.question;
+    adminAnswer.value = entry.answer;
+    adminFormMode.textContent = 'EDIT ENTRY';
+    adminSubmit.innerHTML = 'Save changes <span aria-hidden="true">↗</span>';
+    adminQuestion.focus();
+  }
+  if (event.target.closest('.admin-delete')) {
+    const { error } = await adminSupabase.from('qa_entries').delete().eq('id', entry.id).eq('guide_id', adminGuideId);
+    if (error) adminError.textContent = error.message;
+    else await loadAdminGuide();
+  }
+});
+
+adminCancel.addEventListener('click', resetAdminForm);
+
+(async function initializeAdmin() {
+  if (await getAdminSession()) {
+    adminAuth.hidden = true;
+    adminWorkspace.hidden = false;
+    await loadAdminGuide();
+  }
+})();

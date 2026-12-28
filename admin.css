@@ -1,0 +1,27 @@
+.admin-view .site-header,.admin-view main { width:min(1000px,calc(100% - 64px)); margin-left:auto; margin-right:auto; }
+.admin-badge { color:var(--muted); font:10px "DM Mono",monospace; letter-spacing:.1em; }
+.admin-auth { max-width:560px; padding:82px 0 110px; }
+.admin-auth h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
+.admin-auth h1 em { color:var(--muted); font-weight:500; }
+.admin-auth > p:not(.eyebrow) { max-width:370px; margin:24px 0 30px; color:var(--muted); font-size:14px; line-height:1.6; }
+.admin-auth .auth-form { max-width:380px; }
+.admin-intro { padding:72px 0 48px; }
+.admin-intro h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
+.admin-intro h1 em { color:var(--muted); font-weight:500; }
+.admin-intro p:last-child { max-width:370px; margin:24px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }
+.admin-card { padding:38px 42px 26px; border:1px solid var(--line); border-radius:5px; background:var(--white); box-shadow:var(--shadow); }
+.admin-card-heading { display:flex; align-items:flex-end; justify-content:space-between; padding-bottom:28px; }
+.admin-card-heading h2 { margin:0; font:500 30px/1.1 "Playfair Display",serif; letter-spacing:-.04em; }
+.back-link { color:var(--muted); font:10px "DM Mono",monospace; text-decoration:none; }
+.back-link:hover { color:var(--ink); }
+.admin-form { padding:22px; border:1px solid var(--line); background:#f8f8f5; }
+.admin-form .field { margin-top:18px; }
+.admin-form .submit-button { margin-top:14px; }
+.admin-entries { margin-top:22px; border-top:1px solid var(--line); }
+.admin-entry { display:grid; grid-template-columns:1fr auto; gap:16px; padding:22px 4px; border-bottom:1px solid var(--line); }
+.admin-entry h3 { margin:0 0 7px; font-size:15px; }
+.admin-entry p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+.admin-entry-actions { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+.admin-entry-actions button { border:0; padding:0; color:var(--muted); background:transparent; cursor:pointer; font:10px "DM Mono",monospace; }
+.admin-entry-actions button:hover { color:var(--ink); }
+@media (max-width:650px) { .admin-view .site-header,.admin-view main { width:min(100% - 34px,1000px); } .admin-intro { padding:48px 0 34px; } .admin-card { padding:27px 19px 13px; } .admin-card-heading { display:block; } .back-link { display:block; margin-top:16px; } }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guidebook editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-view">
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a><span class="admin-badge">EDITOR</span></header>
+    <main>
+      <section class="admin-auth" id="adminAuth" aria-labelledby="adminAuthTitle">
+        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+        <h1 id="adminAuthTitle">Sign in to edit<br /><em>your guide.</em></h1>
+        <p>Use your administrator email and password to manage the public Q&amp;A.</p>
+        <form id="adminAuthForm" class="auth-form">
+          <label class="field"><span>Email</span><input id="adminEmail" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Password</span><input id="adminPassword" type="password" autocomplete="current-password" required /></label>
+          <p class="auth-error" id="adminAuthError" role="alert"></p>
+          <button class="submit-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <div id="adminWorkspace" hidden>
+      <section class="admin-intro"><p class="eyebrow">PRIVATE EDITOR</p><h1>Keep the guide<br /><em>up to date.</em></h1><p>Changes made here appear on the public guide for everyone to see.</p></section>
+      <section class="admin-card">
+        <div class="admin-card-heading"><div><p class="eyebrow">MANAGE CONTENT</p><h2>Questions &amp; answers</h2></div><a href="index.html" class="back-link">view public page ↗</a></div>
+        <form id="adminForm" class="admin-form">
+          <div class="form-topline"><span class="form-label" id="adminFormMode">NEW ENTRY</span><button class="close-form" id="adminCancel" type="button" aria-label="Cancel editing">×</button></div>
+          <label class="field"><span>Question</span><input id="adminQuestion" type="text" maxlength="120" placeholder="What should visitors know?" required /></label>
+          <label class="field"><span>Answer</span><textarea id="adminAnswer" rows="4" maxlength="500" placeholder="Write a clear, useful answer..." required></textarea></label>
+          <p class="form-error" id="adminError" role="alert"></p>
+          <button class="submit-button" id="adminSubmit" type="submit">Publish answer <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="admin-entries" id="adminEntries"></div>
+      </section>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js?v=2"></script>
+    <script src="admin.js?v=1"></script>
+  </body>
+</html>

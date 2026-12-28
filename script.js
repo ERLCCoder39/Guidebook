@@ -1,6 +1,6 @@
 const supabaseClient = window.guideSupabase;
 const GUIDE_SLUG = 'main';
-const BOOTSTRAP_ADMIN_EMAILS = new Set(['jason.w36554@gmail.com']);
+const BOOTSTRAP_ADMIN_EMAILS = new Set(['jason.w36554@gmail.com', 'jflo.2115@gmail.com']);
 
 const mainView = document.querySelector('#mainView');
 const authView = document.querySelector('#authView');
