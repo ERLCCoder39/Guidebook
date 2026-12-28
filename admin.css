@@ -30,4 +30,6 @@
 .admin-entry-actions { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
 .admin-entry-actions button { border:0; padding:0; color:var(--muted); background:transparent; cursor:pointer; font:10px "DM Mono",monospace; }
 .admin-entry-actions button:hover { color:var(--ink); }
+.admin-entry-actions button:disabled { opacity:.55; cursor:wait; }
+.admin-entry.is-deleting { opacity:.5; }
 @media (max-width:650px) { .admin-view .site-header,.admin-view main { width:min(100% - 34px,1000px); } .admin-intro { padding:48px 0 34px; } .admin-card { padding:27px 19px 13px; } .admin-card-heading { display:block; } .back-link { display:block; margin-top:16px; } }

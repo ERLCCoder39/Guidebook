@@ -120,11 +120,18 @@ adminForm.addEventListener('submit', async (event) => {
   const question = adminQuestion.value.trim();
   const answer = adminAnswer.value.trim();
   if (!question || !answer || !adminGuideId) return;
+  adminSubmit.disabled = true;
+  adminSubmit.textContent = adminEditingId ? 'Saving…' : 'Publishing…';
   const query = adminEditingId
     ? adminSupabase.from('qa_entries').update({ question, answer }).eq('id', adminEditingId).eq('guide_id', adminGuideId)
     : adminSupabase.from('qa_entries').insert({ guide_id: adminGuideId, question, answer, created_by: adminUser.id, sort_order: adminData.length });
   const { error } = await query;
-  if (error) { adminError.textContent = error.message; return; }
+  if (error) {
+    adminError.textContent = error.message;
+    adminSubmit.disabled = false;
+    adminSubmit.innerHTML = adminEditingId ? 'Save changes <span aria-hidden="true">↗</span>' : 'Publish answer <span aria-hidden="true">↗</span>';
+    return;
+  }
   adminError.textContent = '';
   resetAdminForm();
   await loadAdminGuide();
@@ -143,9 +150,18 @@ adminEntries.addEventListener('click', async (event) => {
     adminQuestion.focus();
   }
   if (event.target.closest('.admin-delete')) {
+    const deleteButton = event.target.closest('.admin-delete');
+    deleteButton.disabled = true;
+    deleteButton.textContent = 'deleting…';
+    item.classList.add('is-deleting');
     const { error } = await adminSupabase.from('qa_entries').delete().eq('id', entry.id).eq('guide_id', adminGuideId);
     if (error) adminError.textContent = error.message;
     else await loadAdminGuide();
+    if (error) {
+      deleteButton.disabled = false;
+      deleteButton.textContent = 'delete';
+      item.classList.remove('is-deleting');
+    }
   }
 });
 
