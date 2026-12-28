@@ -12,6 +12,11 @@
 .secondary-button { display:inline-flex; align-items:center; gap:10px; margin-top:14px; padding:12px 15px; border:1px solid var(--ink); color:var(--ink); background:transparent; cursor:pointer; font:11px "DM Mono",monospace; }
 .secondary-button:hover { color:var(--white); background:var(--ink); }
 .admin-intro { padding:72px 0 48px; }
+.admin-intro-top { display:flex; align-items:center; justify-content:space-between; }
+.admin-intro-top .eyebrow { margin:0; }
+.logout-button { border:1px solid var(--line); border-radius:3px; padding:7px 10px; color:var(--muted); background:var(--white); cursor:pointer; font:10px "DM Mono",monospace; }
+.logout-button:hover { border-color:var(--ink); color:var(--ink); background:var(--paper); }
+.logout-button:disabled { opacity:.6; cursor:wait; }
 .admin-intro h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
 .admin-intro h1 em { color:var(--muted); font-weight:500; }
 .admin-intro p:last-child { max-width:370px; margin:24px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }

@@ -10,6 +10,7 @@ const adminSignupPassword = document.querySelector('#adminSignupPassword');
 const adminInviteCode = document.querySelector('#adminInviteCode');
 const adminSignupError = document.querySelector('#adminSignupError');
 const adminWorkspace = document.querySelector('#adminWorkspace');
+const adminSignOut = document.querySelector('#adminSignOut');
 const adminForm = document.querySelector('#adminForm');
 const adminQuestion = document.querySelector('#adminQuestion');
 const adminAnswer = document.querySelector('#adminAnswer');
@@ -120,6 +121,7 @@ adminForm.addEventListener('submit', async (event) => {
   const question = adminQuestion.value.trim();
   const answer = adminAnswer.value.trim();
   if (!question || !answer || !adminGuideId) return;
+  if (adminEditingId && !window.confirm('Save these changes to this Q&A?')) return;
   adminSubmit.disabled = true;
   adminSubmit.textContent = adminEditingId ? 'Saving…' : 'Publishing…';
   const query = adminEditingId
@@ -150,6 +152,7 @@ adminEntries.addEventListener('click', async (event) => {
     adminQuestion.focus();
   }
   if (event.target.closest('.admin-delete')) {
+    if (!window.confirm('Delete this Q&A? This cannot be undone.')) return;
     const deleteButton = event.target.closest('.admin-delete');
     deleteButton.disabled = true;
     deleteButton.textContent = 'deleting…';
@@ -166,6 +169,17 @@ adminEntries.addEventListener('click', async (event) => {
 });
 
 adminCancel.addEventListener('click', resetAdminForm);
+
+adminSignOut.addEventListener('click', async () => {
+  adminSignOut.disabled = true;
+  adminSignOut.textContent = 'Logging out…';
+  await adminSupabase.auth.signOut();
+  adminWorkspace.hidden = true;
+  adminAuth.hidden = false;
+  adminSignOut.disabled = false;
+  adminSignOut.textContent = 'Log out';
+  resetAdminForm();
+});
 
 (async function initializeAdmin() {
   if (await getAdminSession()) {

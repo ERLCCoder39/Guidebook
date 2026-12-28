@@ -67,7 +67,7 @@ alter table public.profiles enable row level security;
 alter table public.guides enable row level security;
 alter table public.qa_entries enable row level security;
 
--- A producer can manage only guides they own.
+-- Any producer can manage the shared guide.
 create or replace function public.is_guide_producer(requested_guide uuid)
 returns boolean
 language sql
@@ -79,7 +79,6 @@ as $$
     from public.guides g
     join public.profiles p on p.id = auth.uid()
     where g.id = requested_guide
-      and g.owner_id = auth.uid()
       and p.role = 'producer'
   );
 $$;
