@@ -5,7 +5,6 @@ const viewerNoResults = document.querySelector('#noResults');
 const viewerShowMore = document.querySelector('#showMore');
 let viewerData = [];
 let viewerShowAll = false;
-const expandedViewerEntries = new Set();
 
 function renderViewerEntries() {
   const keyword = viewerSearch.value.trim().toLowerCase();
@@ -14,11 +13,10 @@ function renderViewerEntries() {
   viewerEntries.replaceChildren();
   visible.forEach((entry, index) => {
     const article = document.createElement('article');
-    const open = expandedViewerEntries.has(entry.id);
-    article.className = `qa-entry${open ? ' is-open' : ''}`;
-    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer" id="answer-${entry.id}"><span class="answer-text"></span></div></div><div class="entry-actions"><button class="entry-toggle" type="button" aria-expanded="${open}" aria-controls="answer-${entry.id}" aria-label="${open ? 'Hide' : 'Show'} answer">${open ? '−' : '+'}</button></div>`;
+    article.className = 'qa-entry';
+    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer"><p></p></div></div>`;
     article.querySelector('h3').textContent = entry.question;
-    article.querySelector('.answer-text').textContent = entry.answer;
+    article.querySelector('p').textContent = entry.answer;
     viewerEntries.append(article);
   });
   viewerNoResults.hidden = matches.length > 0 || !keyword;
@@ -26,14 +24,6 @@ function renderViewerEntries() {
   viewerShowMore.querySelector('span').textContent = viewerShowAll ? 'show less' : 'show more';
   viewerShowMore.querySelector('.show-more-arrow').textContent = viewerShowAll ? '↑' : '↓';
 }
-
-viewerEntries.addEventListener('click', (event) => {
-  const toggle = event.target.closest('.entry-toggle');
-  if (!toggle) return;
-  const id = toggle.closest('.qa-entry').querySelector('.entry-answer').id.replace('answer-', '');
-  if (expandedViewerEntries.has(id)) expandedViewerEntries.delete(id); else expandedViewerEntries.add(id);
-  renderViewerEntries();
-});
 
 async function loadViewerEntries() {
   const { data: guide } = await viewerSupabase.from('guides').select('id').eq('slug', 'main').maybeSingle();
