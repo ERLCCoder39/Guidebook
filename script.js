@@ -44,6 +44,7 @@ let currentUser = null;
 let isProducer = false;
 let editingId = null;
 let authMode = 'signin';
+const expandedEntries = new Set();
 
 function setView(view) {
   const showMain = view === 'main';
@@ -107,11 +108,12 @@ function renderEntries(animateId = '') {
   entries.replaceChildren();
   visibleEntries.forEach((item, index) => {
     const article = document.createElement('article');
-    article.className = `qa-entry${item.id === animateId ? ' new-entry' : ''}`;
+    const isExpanded = expandedEntries.has(item.id);
+    article.className = `qa-entry${isExpanded ? ' is-open' : ''}${item.id === animateId ? ' new-entry' : ''}`;
     article.dataset.id = item.id;
-    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer"><p></p></div></div><div class="entry-actions"><button class="delete-entry producer-only" type="button" aria-label="Delete this question"${isProducer ? '' : ' hidden'}><span class="delete-icon" aria-hidden="true">↗</span><span>delete</span></button><button class="edit-entry producer-only" type="button" aria-label="Edit this question"${isProducer ? '' : ' hidden'}>edit</button></div>`;
+    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><button class="entry-toggle" type="button" aria-expanded="${isExpanded}" aria-controls="answer-${item.id}"><h3></h3><span class="entry-answer" id="answer-${item.id}"><span class="answer-text"></span></span></button></div><div class="entry-actions"><button class="delete-entry producer-only" type="button" aria-label="Delete this question"${isProducer ? '' : ' hidden'}><span class="delete-icon" aria-hidden="true">↗</span><span>delete</span></button><button class="edit-entry producer-only" type="button" aria-label="Edit this question"${isProducer ? '' : ' hidden'}>edit</button></div>`;
     article.querySelector('h3').textContent = item.question;
-    article.querySelector('p').textContent = item.answer;
+    article.querySelector('.answer-text').textContent = item.answer;
     entries.append(article);
   });
   setProducerUI();
@@ -164,6 +166,14 @@ entries.addEventListener('mouseover', (event) => {
 });
 
 entries.addEventListener('click', async (event) => {
+  const toggle = event.target.closest('.entry-toggle');
+  if (toggle) {
+    const article = toggle.closest('.qa-entry');
+    const id = article.dataset.id;
+    if (expandedEntries.has(id)) expandedEntries.delete(id); else expandedEntries.add(id);
+    renderEntries();
+    return;
+  }
   const editButton = event.target.closest('.edit-entry');
   if (editButton && isProducer) {
     event.stopPropagation();
