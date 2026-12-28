@@ -22,8 +22,12 @@ async function getAdminSession() {
   const { data: { user } } = await adminSupabase.auth.getUser();
   adminUser = user || null;
   if (!adminUser) return false;
-  const { data: profile } = await adminSupabase.from('profiles').select('role').eq('id', adminUser.id).maybeSingle();
-  return profile?.role === 'producer';
+  const { data: isProducer, error } = await adminSupabase.rpc('current_user_is_producer');
+  if (error) {
+    adminAuthError.textContent = `Permission check failed: ${error.message}`;
+    return false;
+  }
+  return isProducer === true;
 }
 
 async function loadAdminGuide() {
