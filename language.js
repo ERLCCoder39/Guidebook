@@ -6,7 +6,7 @@ const english = {
   signInNav: '<span class="nav-icon">↗</span> Administrator sign in',
   pageTitle: 'Everything you<br><em>need to know.</em>',
   introCopy: 'A simple guide to the details, directions, and answers that help every guest feel at home.',
-  qaTitle: 'Guest questions &amp; answers',
+  qaTitle: 'Common questions &amp; answers',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>Add a question</span><span class="trigger-hint">share what you know</span>',
   showMore: 'show more',
   showLess: 'show less',
@@ -68,7 +68,7 @@ const korean = {
   signInNav: '<span class="nav-icon">↗</span> 관리자 로그인',
   pageTitle: '알아야 할<br><em>모든 것.</em>',
   introCopy: '모든 손님이 편안하게 지낼 수 있도록 필요한 정보와 안내, 답변을 모은 간단한 가이드입니다.',
-  qaTitle: '자주 묻는 질문과 답변',
+  qaTitle: '일반적인 질문과 답변',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>질문 추가</span><span class="trigger-hint">알고 있는 내용을 공유하세요</span>',
   showMore: '더 보기',
   showLess: '간단히 보기',
@@ -169,6 +169,8 @@ function applyLanguage() {
     settingsButton.setAttribute('aria-label', `Switch language to ${nextLanguageLabel[currentLanguage]}`);
   }
   document.documentElement.lang = currentLanguage === 'zh' ? 'zh-Hant' : currentLanguage;
+  if (window.setViewerLanguage) window.setViewerLanguage(currentLanguage);
+  if (window.setAdminLanguage) window.setAdminLanguage(currentLanguage);
 }
 
 if (settingsButton) {

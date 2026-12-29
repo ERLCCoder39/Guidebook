@@ -21,6 +21,8 @@ const adminSubmit = document.querySelector('#adminSubmit');
 let adminGuideId = null;
 let adminEditingId = null;
 let adminData = [];
+let adminDisplayData = [];
+let adminLanguage = 'en';
 let adminUser = null;
 
 async function getAdminSession() {
@@ -46,12 +48,13 @@ async function loadAdminGuide() {
   const { data, error } = await adminSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', adminGuideId).order('sort_order').order('created_at');
   if (error) { adminError.textContent = error.message; return; }
   adminData = data || [];
+  adminDisplayData = adminData;
   renderAdminEntries();
 }
 
 function renderAdminEntries() {
   adminEntries.replaceChildren();
-  adminData.forEach((entry, index) => {
+  adminDisplayData.forEach((entry, index) => {
     const item = document.createElement('article');
     item.className = 'admin-entry';
     item.dataset.id = entry.id;
@@ -61,6 +64,12 @@ function renderAdminEntries() {
     adminEntries.append(item);
   });
 }
+
+window.setAdminLanguage = async (language) => {
+  adminLanguage = language;
+  adminDisplayData = adminData;
+  renderAdminEntries();
+};
 
 function resetAdminForm() {
   adminEditingId = null;

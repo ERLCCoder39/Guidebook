@@ -4,12 +4,13 @@ const viewerSearch = document.querySelector('#searchInput');
 const viewerNoResults = document.querySelector('#noResults');
 const viewerShowMore = document.querySelector('#showMore');
 let viewerData = [];
+let viewerDisplayData = [];
 let viewerShowAll = false;
 const expandedViewerEntries = new Set();
 
 function renderViewerEntries() {
   const keyword = viewerSearch.value.trim().toLowerCase();
-  const matches = viewerData.filter((entry) => !keyword || entry.question.toLowerCase().includes(keyword));
+  const matches = viewerDisplayData.filter((entry) => !keyword || entry.question.toLowerCase().includes(keyword));
   const visible = viewerShowAll ? matches : matches.slice(0, 3);
   viewerEntries.replaceChildren();
   visible.forEach((entry, index) => {
@@ -37,8 +38,16 @@ async function loadViewerEntries() {
   if (!guide) return;
   const { data } = await viewerSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', guide.id).order('sort_order').order('created_at');
   viewerData = data || [];
+  viewerDisplayData = viewerData;
   renderViewerEntries();
 }
+
+window.setViewerLanguage = async (language) => {
+  // Q&A content remains in its original language. Visitors can use their
+  // browser's built-in page translation when they want to translate it.
+  viewerDisplayData = viewerData;
+  renderViewerEntries();
+};
 
 viewerSearch.addEventListener('input', () => { viewerShowAll = false; renderViewerEntries(); });
 viewerShowMore.addEventListener('click', () => { viewerShowAll = !viewerShowAll; renderViewerEntries(); });
