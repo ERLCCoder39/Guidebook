@@ -4,8 +4,9 @@ let currentLanguage = 'en';
 const english = {
   mainNav: '<span class="nav-icon">⌂</span> Main page',
   signInNav: '<span class="nav-icon">↗</span> Administrator sign in',
-  pageTitle: 'Everything you<br><em>need to know.</em>',
-  introCopy: 'A simple guide to the details, directions, and answers that help every guest feel at home.',
+  pageTitle: 'Everything you <em>need to know.</em>',
+  search: 'Search questions',
+  introCopy: 'Search the guide or send us a question.',
   qaTitle: 'Common questions &amp; answers',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>Add a question</span><span class="trigger-hint">share what you know</span>',
   showMore: 'show more',
@@ -17,12 +18,13 @@ const english = {
   adminBadge: 'EDITOR',
   adminAuthEyebrow: 'ADMINISTRATOR ACCESS',
   adminAuthTitle: 'Sign in to edit<br><em>your guide.</em>',
-  adminAuthCopy: 'Use your administrator email and password to manage the public Q&amp;A.',
-  inviteTitle: 'Create a temporary administrator account',
+  adminAuthCopy: 'Your account stays active. You stay signed in for this tab only.',
+  inviteTitle: 'Create an account',
+  inviteKey: 'Invite key',
   adminIntroEyebrow: 'PRIVATE EDITOR',
   logout: 'Log out',
-  adminIntroTitle: 'Keep the guide<br><em>up to date.</em>',
-  adminIntroCopy: 'Changes made here appear on the public guide for everyone to see.',
+  adminIntroTitle: 'Keep the guide <em>up to date.</em>',
+  adminIntroCopy: 'Reply privately to visitors or publish answers for everyone.',
   manageEyebrow: 'MANAGE CONTENT',
   manageTitle: 'Questions &amp; answers',
   backLink: 'view public page ↗',
@@ -35,8 +37,9 @@ const english = {
 const chinese = {
   mainNav: '<span class="nav-icon">⌂</span> 主頁',
   signInNav: '<span class="nav-icon">↗</span> 管理員登入',
-  pageTitle: '你需要知道的<br><em>一切。</em>',
-  introCopy: '這是一份簡單指南，整理每位訪客需要的資訊、方向與答案。',
+  pageTitle: '你需要知道的 <em>一切。</em>',
+  search: '搜尋問題',
+  introCopy: '搜尋指南或向我們提問。',
   qaTitle: '常見問題與答案',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>新增問題</span><span class="trigger-hint">分享你知道的資訊</span>',
   showMore: '顯示更多',
@@ -48,12 +51,13 @@ const chinese = {
   adminBadge: '編輯器',
   adminAuthEyebrow: '管理員登入',
   adminAuthTitle: '登入以編輯<br><em>你的指南。</em>',
-  adminAuthCopy: '使用管理員電子郵件與密碼管理公開的問答內容。',
-  inviteTitle: '建立臨時管理員帳戶',
+  adminAuthCopy: '帳戶會保留。登入狀態僅限此分頁。',
+  inviteTitle: '建立帳戶',
+  inviteKey: '邀請碼',
   adminIntroEyebrow: '私人編輯器',
   logout: '登出',
-  adminIntroTitle: '讓指南<br><em>保持最新。</em>',
-  adminIntroCopy: '在此做出的變更會出現在公開指南中，所有人都能看到。',
+  adminIntroTitle: '讓指南 <em>保持最新。</em>',
+  adminIntroCopy: '私下回覆訪客，或公開發布問答。',
   manageEyebrow: '管理內容',
   manageTitle: '問題與答案',
   backLink: '查看公開頁面 ↗',
@@ -66,8 +70,9 @@ const chinese = {
 const korean = {
   mainNav: '<span class="nav-icon">⌂</span> 메인 페이지',
   signInNav: '<span class="nav-icon">↗</span> 관리자 로그인',
-  pageTitle: '알아야 할<br><em>모든 것.</em>',
-  introCopy: '모든 손님이 편안하게 지낼 수 있도록 필요한 정보와 안내, 답변을 모은 간단한 가이드입니다.',
+  pageTitle: '알아야 할 <em>모든 것.</em>',
+  search: '질문 검색',
+  introCopy: '가이드를 검색하거나 질문을 보내세요.',
   qaTitle: '일반적인 질문과 답변',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>질문 추가</span><span class="trigger-hint">알고 있는 내용을 공유하세요</span>',
   showMore: '더 보기',
@@ -79,12 +84,13 @@ const korean = {
   adminBadge: '편집기',
   adminAuthEyebrow: '관리자 액세스',
   adminAuthTitle: '편집하려면 로그인<br><em>가이드를.</em>',
-  adminAuthCopy: '관리자 이메일과 비밀번호로 공개 Q&A를 관리하세요.',
-  inviteTitle: '임시 관리자 계정 만들기',
+  adminAuthCopy: '계정은 유지되며 로그인은 이 탭에서만 유효합니다.',
+  inviteTitle: '계정 만들기',
+  inviteKey: '초대 코드',
   adminIntroEyebrow: '비공개 편집기',
   logout: '로그아웃',
-  adminIntroTitle: '가이드를<br><em>최신으로 유지하세요.</em>',
-  adminIntroCopy: '여기서 변경한 내용은 모든 사람이 보는 공개 가이드에 표시됩니다.',
+  adminIntroTitle: '가이드를 <em>최신으로 유지하세요.</em>',
+  adminIntroCopy: '방문자에게 비공개로 답장하거나 모두에게 답변을 공개하세요.',
   manageEyebrow: '콘텐츠 관리',
   manageTitle: '질문과 답변',
   backLink: '공개 페이지 보기 ↗',
@@ -97,8 +103,9 @@ const korean = {
 const vietnamese = {
   mainNav: '<span class="nav-icon">⌂</span> Trang chính',
   signInNav: '<span class="nav-icon">↗</span> Đăng nhập quản trị viên',
-  pageTitle: 'Mọi điều bạn<br><em>cần biết.</em>',
-  introCopy: 'Hướng dẫn đơn giản về thông tin, chỉ dẫn và câu trả lời giúp mọi khách cảm thấy như ở nhà.',
+  pageTitle: 'Mọi điều bạn <em>cần biết.</em>',
+  search: 'Tìm câu hỏi',
+  introCopy: 'Tìm trong hướng dẫn hoặc gửi câu hỏi cho chúng tôi.',
   qaTitle: 'Câu hỏi và câu trả lời thường gặp',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>Thêm câu hỏi</span><span class="trigger-hint">chia sẻ điều bạn biết</span>',
   showMore: 'xem thêm',
@@ -110,12 +117,13 @@ const vietnamese = {
   adminBadge: 'BIÊN TẬP',
   adminAuthEyebrow: 'QUYỀN QUẢN TRỊ',
   adminAuthTitle: 'Đăng nhập để chỉnh sửa<br><em>hướng dẫn.</em>',
-  adminAuthCopy: 'Dùng email và mật khẩu quản trị viên để quản lý Q&A công khai.',
-  inviteTitle: 'Tạo tài khoản quản trị viên tạm thời',
+  adminAuthCopy: 'Tài khoản của bạn vẫn được giữ. Bạn chỉ đăng nhập trong thẻ này.',
+  inviteTitle: 'Tạo tài khoản',
+  inviteKey: 'Mã mời',
   adminIntroEyebrow: 'TRÌNH BIÊN TẬP RIÊNG TƯ',
   logout: 'Đăng xuất',
-  adminIntroTitle: 'Giữ hướng dẫn<br><em>luôn cập nhật.</em>',
-  adminIntroCopy: 'Các thay đổi ở đây sẽ xuất hiện trên hướng dẫn công khai để mọi người xem.',
+  adminIntroTitle: 'Giữ hướng dẫn <em>luôn cập nhật.</em>',
+  adminIntroCopy: 'Trả lời riêng cho khách hoặc đăng câu trả lời công khai.',
   manageEyebrow: 'QUẢN LÝ NỘI DUNG',
   manageTitle: 'Câu hỏi và câu trả lời',
   backLink: 'xem trang công khai ↗',
@@ -137,6 +145,11 @@ function applyLanguage() {
   const copy = translations[currentLanguage];
   setText('#mainNav', copy.mainNav);
   setText('#signInNav', copy.signInNav);
+  const search = document.querySelector('#searchInput');
+  if (search) {
+    search.placeholder = copy.search;
+    search.setAttribute('aria-label', copy.search);
+  }
   setText('#page-title', copy.pageTitle);
   setText('.intro-copy', copy.introCopy);
   setText('#qa-title', copy.qaTitle);
@@ -152,6 +165,8 @@ function applyLanguage() {
   setText('#adminAuthTitle', copy.adminAuthTitle);
   setText('.admin-auth > p:not(.eyebrow)', copy.adminAuthCopy);
   setText('.invite-title', copy.inviteTitle);
+  setText('.invite-action', copy.inviteTitle);
+  document.querySelectorAll('.invite-key-label').forEach(el => { el.textContent = copy.inviteKey; });
   setText('.admin-intro .eyebrow', copy.adminIntroEyebrow);
   setText('#adminSignOut', copy.logout);
   setText('.admin-intro h1', copy.adminIntroTitle);
@@ -171,6 +186,7 @@ function applyLanguage() {
   document.documentElement.lang = currentLanguage === 'zh' ? 'zh-Hant' : currentLanguage;
   if (window.setViewerLanguage) window.setViewerLanguage(currentLanguage);
   if (window.setAdminLanguage) window.setAdminLanguage(currentLanguage);
+  document.dispatchEvent(new Event('languagechange'));
 }
 
 if (settingsButton) {

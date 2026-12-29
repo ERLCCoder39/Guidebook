@@ -31,6 +31,22 @@ create table public.qa_entries (
 
 create index qa_entries_guide_sort_idx on public.qa_entries(guide_id, sort_order, created_at);
 
+-- Allow public pages to receive new/updated answers immediately.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication p
+    join pg_publication_rel r on r.prpubid = p.oid
+    join pg_class c on c.oid = r.prrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where p.pubname = 'supabase_realtime'
+      and n.nspname = 'public'
+      and c.relname = 'qa_entries'
+  ) then
+    alter publication supabase_realtime add table public.qa_entries;
+  end if;
+end $$;
+
 -- Create a profile automatically whenever a user signs up.
 create or replace function public.handle_new_user()
 returns trigger

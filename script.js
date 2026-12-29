@@ -44,6 +44,7 @@ let currentUser = null;
 let isProducer = false;
 let editingId = null;
 let authMode = 'signin';
+let guideRealtimeChannel = null;
 const expandedEntries = new Set();
 
 function setView(view) {
@@ -88,6 +89,12 @@ async function loadGuide() {
     .eq('guide_id', guideId).order('sort_order', { ascending: true }).order('created_at', { ascending: true });
   entryData = error ? [] : (data || []);
   renderEntries();
+  if (!guideRealtimeChannel) {
+    guideRealtimeChannel = supabaseClient
+      .channel(`public-qa-${guideId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'qa_entries', filter: `guide_id=eq.${guideId}` }, loadGuide)
+      .subscribe();
+  }
 }
 
 async function refreshSession() {

@@ -1,40 +1,69 @@
-.admin-view .site-header,.admin-view main { width:min(1000px,calc(100% - 64px)); margin-left:auto; margin-right:auto; }
-.admin-badge { color:var(--muted); font:10px "DM Mono",monospace; letter-spacing:.1em; }
-.admin-auth { max-width:560px; padding:82px 0 110px; }
-.admin-auth h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
-.admin-auth h1 em { color:var(--muted); font-weight:500; }
-.admin-auth > p:not(.eyebrow) { max-width:370px; margin:24px 0 30px; color:var(--muted); font-size:14px; line-height:1.6; }
-.admin-auth .auth-form { max-width:380px; }
-.invite-divider { max-width:380px; margin:28px 0 0; border-top:1px solid var(--line); text-align:center; }
-.invite-divider span { position:relative; top:-9px; padding:0 10px; background:var(--paper); color:var(--muted); font:10px "DM Mono",monospace; text-transform:uppercase; }
-.invite-title { margin:0 0 12px; color:var(--ink); font-size:14px; font-weight:600; }
-.invite-form { padding-top:0; }
-.secondary-button { display:inline-flex; align-items:center; gap:10px; margin-top:14px; padding:12px 15px; border:1px solid var(--ink); color:var(--ink); background:transparent; cursor:pointer; font:11px "DM Mono",monospace; }
-.secondary-button:hover { color:var(--white); background:var(--ink); }
-.admin-intro { padding:72px 0 48px; }
-.admin-intro-top { display:flex; align-items:center; justify-content:space-between; }
-.admin-intro-top .eyebrow { margin:0; }
-.logout-button { border:1px solid var(--line); border-radius:3px; padding:7px 10px; color:var(--muted); background:var(--white); cursor:pointer; font:10px "DM Mono",monospace; }
-.logout-button:hover { border-color:var(--ink); color:var(--ink); background:var(--paper); }
-.logout-button:disabled { opacity:.6; cursor:wait; }
-.admin-intro h1 { margin:0; font:500 clamp(3rem,6vw,5rem)/.94 "Playfair Display",serif; letter-spacing:-.06em; }
-.admin-intro h1 em { color:var(--muted); font-weight:500; }
-.admin-intro p:last-child { max-width:370px; margin:24px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }
-.admin-card { padding:38px 42px 26px; border:1px solid var(--line); border-radius:5px; background:var(--white); box-shadow:var(--shadow); }
-.admin-card-heading { display:flex; align-items:flex-end; justify-content:space-between; padding-bottom:28px; }
-.admin-card-heading h2 { margin:0; font:500 30px/1.1 "Playfair Display",serif; letter-spacing:-.04em; }
-.back-link { color:var(--muted); font:10px "DM Mono",monospace; text-decoration:none; }
-.back-link:hover { color:var(--ink); }
-.admin-form { padding:22px; border:1px solid var(--line); background:#f8f8f5; }
-.admin-form .field { margin-top:18px; }
-.admin-form .submit-button { margin-top:14px; }
-.admin-entries { margin-top:22px; border-top:1px solid var(--line); }
-.admin-entry { display:grid; grid-template-columns:1fr auto; gap:16px; padding:22px 4px; border-bottom:1px solid var(--line); }
-.admin-entry h3 { margin:0 0 7px; font-size:15px; }
-.admin-entry p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
-.admin-entry-actions { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
-.admin-entry-actions button { border:1px solid var(--line); border-radius:3px; padding:5px 8px; color:var(--muted); background:var(--white); cursor:pointer; font:10px "DM Mono",monospace; }
-.admin-entry-actions button:hover { border-color:var(--ink); color:var(--ink); background:var(--paper); }
-.admin-entry-actions button:disabled { opacity:.55; cursor:wait; }
+.admin-view .site-header,.admin-view main { width:min(1170px,calc(100% - 64px)); margin-inline:auto; }
+.admin-view main { padding-bottom:64px; }
+.admin-badge,.admin-card .eyebrow,.form-label { color:#41618b; font:500 11px "DM Mono",monospace; letter-spacing:.08em; }
+.admin-badge { padding-left:16px; border-left:1px solid #becfe1; }
+.admin-auth { max-width:440px; margin:clamp(36px,7vw,84px) auto; text-align:center; }
+.admin-auth h1,.admin-intro h1 { margin:0; font:500 clamp(36px,4.2vw,52px)/1.1 "Playfair Display",serif; letter-spacing:-.045em; text-wrap:balance; }
+.admin-auth h1 em,.admin-intro h1 em { color:#39669f; font-weight:500; }
+.admin-auth > p:not(.eyebrow),.admin-intro p { margin:14px 0 0; color:var(--muted); font-size:15px; line-height:1.6; }
+.admin-auth .auth-form { margin-top:24px; padding:26px; max-width:none; text-align:left; border-radius:16px; box-shadow:var(--shadow); }
+.invite-title { margin:0 0 20px; font:500 26px/1.2 "Playfair Display",serif; letter-spacing:-.03em; }
+@media (min-width:850px) {
+  .admin-auth { max-width:880px; display:grid; grid-template-columns:1fr 1fr; gap:0 24px; align-items:start; }
+  .admin-auth > :is(h1,p) { grid-column:1/-1; }
+}
+.admin-auth button { width:100%; }
+.auth-error:empty,.form-error:empty { display:none; }
+.admin-view .field>span { font-size:13px; }
+#adminWorkspace { display:grid; gap:24px; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start; }
+.admin-intro { grid-column:1/-1; padding:42px 0 12px; }
+.admin-intro-top,.admin-card-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.logout-button,.secondary-button,.admin-entry-actions button,.back-link { padding:9px 13px; border:1px solid var(--line); border-radius:8px; color:#28476d; background:white; cursor:pointer; font:600 13px "DM Sans",sans-serif; text-decoration:none; }
+.secondary-button { margin-top:16px; }
+.logout-button:hover,.secondary-button:hover,.admin-entry-actions button:hover,.back-link:hover { background:var(--paper); border-color:#91a9c8; }
+.admin-card { min-width:0; padding:clamp(20px,2.3vw,30px); border:1px solid var(--line); border-radius:16px; background:white; box-shadow:var(--shadow); }
+.admin-card.mailbox { margin:0; }
+.admin-card-heading { margin-bottom:22px; }
+.admin-card-heading h2,.admin-card h2 { margin:0; font:500 28px/1.2 "Playfair Display",serif; letter-spacing:-.035em; }
+.admin-card .eyebrow { margin-bottom:6px; }
+.admin-form { padding:20px; border-radius:12px; background:#edf4fc; }
+.admin-form .field,.admin-form button { margin-top:15px; }
+.admin-entries { margin-top:10px; }
+.admin-entry { display:flex; flex-direction:column; gap:12px; padding:20px 0; overflow-wrap:anywhere; }
+.admin-entry + .admin-entry,#olderThreads { border-top:1px solid var(--line); }
+.admin-entry h3 { margin:0 0 7px; font-size:16px; }
+.admin-entry p,#inboxStatus { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+.remember-me { display:flex; align-items:center; gap:8px; margin:4px 0 16px; color:var(--muted); font-size:13px; }
+.remember-me input { accent-color:var(--ink); }
+#inboxStatus:not(:empty) { margin:22px 0 0; padding:20px; background:var(--paper); border-radius:12px; text-align:center; }
+.admin-entry-actions { display:flex; gap:8px; }
+.admin-entry-actions .admin-delete { color:#a02e36; }
 .admin-entry.is-deleting { opacity:.5; }
-@media (max-width:650px) { .admin-view .site-header,.admin-view main { width:min(100% - 34px,1000px); } .admin-intro { padding:48px 0 34px; } .admin-card { padding:27px 19px 13px; } .admin-card-heading { display:block; } .back-link { display:block; margin-top:16px; } }
+
+.mailbox .thread-heading { justify-content:flex-start; gap:10px; }
+.mailbox .thread-heading time { margin-right:auto; }
+.mailbox .thread-actions { display:flex; align-items:center; gap:12px; max-width:100%; flex-basis:100%; justify-content:flex-end; }
+.thread-actions .thread-delete { margin-left:0; flex:none; }
+.mailbox .thread-actions code { min-width:0; margin:0; padding:7px 10px; font:500 13px/1.4 "DM Mono",monospace; overflow-wrap:anywhere; }
+.mailbox .thread-delete { padding:7px 12px; }
+.mailbox .mail-thread { padding:18px; }
+.mailbox .mail-thread form { padding-bottom:0; }
+#olderThreads summary { padding:16px 0 0; }
+@media(max-width:960px) {
+  #adminWorkspace { grid-template-columns:minmax(0,1fr); }
+  .admin-view main { max-width:740px; }
+}
+@media(max-width:650px) {
+  .admin-view .site-header,.admin-view main { width:calc(100% - 32px); }
+  .admin-intro { padding:26px 0 0; }
+  .admin-intro-top { flex-wrap:nowrap; }
+  .admin-intro h1 { font-size:30px; }
+  .logout-button { flex:none; }
+  .admin-card { padding:16px; }
+  .admin-card h2 { font-size:24px; }
+  .mailbox .mail-thread,.admin-form { padding:13px; }
+  .mailbox .thread-heading time,.mailbox .thread-heading .thread-state { order:0; width:auto; }
+  .thread-actions { gap:6px; }
+  .mailbox .thread-actions code { font-size:12px; padding:6px; }
+  .admin-auth .auth-form { padding:18px; }
+}

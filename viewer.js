@@ -6,6 +6,8 @@ const viewerShowMore = document.querySelector('#showMore');
 let viewerData = [];
 let viewerDisplayData = [];
 let viewerShowAll = false;
+let viewerGuideId = null;
+let viewerRealtimeChannel = null;
 const expandedViewerEntries = new Set();
 
 function renderViewerEntries() {
@@ -36,10 +38,17 @@ function renderViewerEntries() {
 async function loadViewerEntries() {
   const { data: guide } = await viewerSupabase.from('guides').select('id').eq('slug', 'main').maybeSingle();
   if (!guide) return;
+  viewerGuideId = guide.id;
   const { data } = await viewerSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', guide.id).order('sort_order').order('created_at');
   viewerData = data || [];
   viewerDisplayData = viewerData;
   renderViewerEntries();
+  if (!viewerRealtimeChannel) {
+    viewerRealtimeChannel = viewerSupabase
+      .channel(`public-qa-${viewerGuideId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'qa_entries', filter: `guide_id=eq.${viewerGuideId}` }, loadViewerEntries)
+      .subscribe();
+  }
 }
 
 window.setViewerLanguage = async (language) => {

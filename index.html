@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=19" />
   </head>
   <body class="public-view">
     <aside class="site-sidebar" aria-label="Primary navigation">
@@ -25,11 +25,14 @@
     <main id="top">
       <div id="mainView">
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Everything you<br /><em>need to know.</em></h1>
-        <p class="intro-copy">A simple guide to the details, directions, and answers that help every guest feel at home.</p>
+        <h1 id="page-title">Everything you <em>need to know.</em></h1>
+        <p class="intro-copy">Search the guide or send us a question.</p>
       </section>
       <div class="search-bar" role="search">
-        <div class="search-field-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search by keyword..." autocomplete="off" /></div>
+        <div class="search-field-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="searchInput" type="search" aria-label="Search questions" placeholder="Search questions" autocomplete="off" />
+        </div>
       </div>
       <section class="qa-shell" aria-labelledby="qa-title">
         <div class="section-heading">
@@ -52,6 +55,29 @@
         <p class="no-results" id="noResults" hidden>No questions match that keyword.</p>
         <div class="entries" id="entries" aria-live="polite"></div>
         <button class="show-more" id="showMore" type="button" hidden><span>show more</span><span class="show-more-arrow" aria-hidden="true">↓</span></button>
+      </section>
+      <section class="mailbox visitor-mail">
+        <details id="newMessage">
+        <summary data-mail="ask">Don't see your question?</summary>
+        <form id="visitorForm">
+          <label class="field"><span data-mail="message"></span><textarea id="messageBody" rows="4" maxlength="1500" aria-describedby="privacy" required></textarea></label>
+          <div class="mail-row"><p data-mail="replyNote" id="privacy">An admin will reply as soon as possible.</p><button class="submit-button" data-mail="send"></button></div>
+          <div role="status" id="sendStatus"></div>
+        </form>
+        </details>
+        <details id="replyPanel">
+          <summary data-mail="threads"></summary>
+          <div id="savedThreads" hidden>
+            <label class="field"><span data-mail="saved"></span><select id="savedCodes"></select></label>
+            <button type="button" id="forgetCodes" data-mail="forget"></button>
+          </div>
+          <form id="lookupForm">
+            <label class="field"><span data-mail="code"></span><input id="receipt" required autocomplete="off" autocapitalize="characters" placeholder="K7MP-4TX9" spellcheck="false" maxlength="40"></label>
+            <button class="submit-button" data-mail="check"></button>
+            <div role="status" id="replyStatus"></div>
+          </form>
+          <div id="visitorThread"></div>
+        </details>
       </section>
       </div>
       <section class="auth-view" id="authView" hidden aria-labelledby="authTitle">
@@ -77,8 +103,9 @@
     </div>
     <footer class="site-footer"><span>Made for helpful hosts.</span><span class="footer-mark">◌</span><span>Keep exploring.</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js?v=2"></script>
-    <script src="viewer.js?v=5"></script>
-    <script src="language.js?v=2"></script>
+    <script src="supabase-client.js?v=4"></script>
+    <script src="viewer.js?v=6"></script>
+    <script src="language.js?v=4"></script>
+    <script src="inbox.js?v=15"></script>
   </body>
 </html>

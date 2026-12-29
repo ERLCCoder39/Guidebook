@@ -4,6 +4,9 @@ const adminAuthForm = document.querySelector('#adminAuthForm');
 const adminAuthError = document.querySelector('#adminAuthError');
 const adminEmail = document.querySelector('#adminEmail');
 const adminPassword = document.querySelector('#adminPassword');
+const rememberAdmin = document.querySelector('#rememberAdmin');
+const claimField = document.querySelector('#claimField');
+const claimKey = document.querySelector('#claimKey');
 const adminSignupForm = document.querySelector('#adminSignupForm');
 const adminSignupEmail = document.querySelector('#adminSignupEmail');
 const adminSignupPassword = document.querySelector('#adminSignupPassword');
@@ -25,6 +28,26 @@ let adminDisplayData = [];
 let adminLanguage = 'en';
 let adminUser = null;
 
+try {
+  rememberAdmin.checked = window.localStorage.getItem('guidebook.admin.remember') === 'true';
+} catch { /* Browser storage may be blocked. */ }
+
+rememberAdmin.addEventListener('change', () => {
+  try {
+    const sessionKey = 'guidebook.admin.session';
+    if (rememberAdmin.checked) {
+      const currentSession = window.sessionStorage.getItem(sessionKey);
+      if (currentSession) {
+        window.localStorage.setItem(sessionKey, currentSession);
+        window.sessionStorage.removeItem(sessionKey);
+      }
+    } else {
+      window.localStorage.removeItem(sessionKey);
+    }
+    window.localStorage.setItem('guidebook.admin.remember', String(rememberAdmin.checked));
+  } catch { /* Keep the session in memory if storage is unavailable. */ }
+});
+
 async function getAdminSession() {
   const { data: { user } } = await adminSupabase.auth.getUser();
   adminUser = user || null;
@@ -38,6 +61,7 @@ async function getAdminSession() {
 }
 
 async function loadAdminGuide() {
+  inbox.open();
   const { data: guides, error: guideError } = await adminSupabase.from('guides').select('id').eq('slug', 'main').limit(1);
   const guide = guides?.[0];
   if (guideError || !guide) {
@@ -73,9 +97,17 @@ window.setAdminLanguage = async (language) => {
 
 function resetAdminForm() {
   adminEditingId = null;
+  adminSubmit.disabled = false;
   adminForm.reset();
   adminFormMode.textContent = 'NEW ENTRY';
   adminSubmit.innerHTML = 'Publish answer <span aria-hidden="true">↗</span>';
+}
+
+function requestInvite(email, message) {
+  adminEmail.value = email;
+  claimField.hidden = false;
+  adminAuthError.textContent = message;
+  adminPassword.focus();
 }
 
 adminAuthForm.addEventListener('submit', async (event) => {
@@ -85,10 +117,22 @@ adminAuthForm.addEventListener('submit', async (event) => {
   if (error) { adminAuthError.textContent = 'That email or password could not be verified.'; return; }
   adminPassword.value = '';
   if (!await getAdminSession()) {
-    await adminSupabase.auth.signOut();
-    adminAuthError.textContent = 'This account is not an administrator.';
-    return;
+    const key = claimKey.value;
+    claimKey.value = '';
+    const { data: claimed } = key && !adminAuthError.textContent
+      ? await adminSupabase.rpc('claim_producer_invite', { invite_code: key })
+      : { data: false };
+    if (!claimed || !await getAdminSession()) {
+      await adminSupabase.auth.signOut({ scope: 'local' });
+      requestInvite(adminEmail.value, adminAuthError.textContent || (key
+        ? 'Could not verify the invite key. Enter your password and try again.'
+        : 'Enter your password and invite key to activate administrator access.'));
+      return;
+    }
   }
+  claimKey.value = '';
+  claimField.hidden = true;
+  adminSignupForm.reset();
   adminAuth.hidden = true;
   adminWorkspace.hidden = false;
   await loadAdminGuide();
@@ -103,19 +147,21 @@ adminSignupForm.addEventListener('submit', async (event) => {
   });
   if (error) { adminSignupError.textContent = error.message; return; }
   if (!data.session) {
-    adminSignupError.textContent = 'Account created. Sign in after email confirmation, then claim the invite code.';
+    requestInvite(adminSignupEmail.value.trim(), 'Confirm your email, then sign in with your password and invite key.');
+    adminSignupForm.reset();
     return;
   }
   const { data: claimed, error: claimError } = await adminSupabase.rpc('claim_producer_invite', { invite_code: adminInviteCode.value });
   if (claimError || claimed !== true) {
-    await adminSupabase.auth.signOut();
-    adminSignupError.textContent = claimError?.message || 'That invite code is not valid.';
+    await adminSupabase.auth.signOut({ scope: 'local' });
+    requestInvite(adminSignupEmail.value.trim(), claimError?.message || 'Sign in with your password and a valid invite key to finish setup.');
+    adminSignupForm.reset();
     return;
   }
   adminSignupPassword.value = '';
   adminInviteCode.value = '';
   if (!await getAdminSession()) {
-    await adminSupabase.auth.signOut();
+    await adminSupabase.auth.signOut({ scope: 'local' });
     adminSignupError.textContent = 'The account was created, but administrator access could not be confirmed.';
     return;
   }
@@ -179,8 +225,9 @@ adminEntries.addEventListener('click', async (event) => {
 adminSignOut.addEventListener('click', async () => {
   adminSignOut.disabled = true;
   adminSignOut.textContent = 'Logging out…';
-  await adminSupabase.auth.signOut();
+  await adminSupabase.auth.signOut({ scope: 'local' });
   adminWorkspace.hidden = true;
+  inbox.close();
   adminAuth.hidden = false;
   adminSignOut.disabled = false;
   adminSignOut.textContent = 'Log out';

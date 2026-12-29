@@ -7,8 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=11" />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="admin.css?v=6" />
   </head>
   <body class="admin-view">
     <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a><div class="admin-header-actions"><div class="partner-logo" aria-label="Manhattan Regional Center"><span class="partner-flag"><img src="assets/manhattan-regional.png" alt="" /></span><span class="partner-wordmark">ManhattanRegional<small>CENTER</small></span></div><span class="admin-badge">EDITOR</span><button class="settings-button" id="settingsButton" type="button" aria-label="Switch to Chinese">中文</button></div></header>
@@ -16,25 +16,36 @@
       <section class="admin-auth" id="adminAuth" aria-labelledby="adminAuthTitle">
         <p class="eyebrow">ADMINISTRATOR ACCESS</p>
         <h1 id="adminAuthTitle">Sign in to edit<br /><em>your guide.</em></h1>
-        <p>Use your administrator email and password to manage the public Q&amp;A.</p>
+        <p>Your account stays active. You stay signed in for this tab only.</p>
         <form id="adminAuthForm" class="auth-form">
           <label class="field"><span>Email</span><input id="adminEmail" type="email" autocomplete="email" required /></label>
           <label class="field"><span>Password</span><input id="adminPassword" type="password" autocomplete="current-password" required /></label>
+          <label class="field" id="claimField" hidden><span class="invite-key-label">Invite key</span><input id="claimKey" type="password" autocomplete="off" /></label>
+          <label class="remember-me"><input id="rememberAdmin" type="checkbox" /> <span>Remember me on this device</span></label>
           <p class="auth-error" id="adminAuthError" role="alert"></p>
           <button class="submit-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
         </form>
-        <div class="invite-divider"><span>or</span></div>
         <form id="adminSignupForm" class="auth-form invite-form">
-          <p class="invite-title">Create a temporary administrator account</p>
+          <h2 class="invite-title">Create an account</h2>
           <label class="field"><span>Email</span><input id="adminSignupEmail" type="email" autocomplete="email" required /></label>
           <label class="field"><span>Password</span><input id="adminSignupPassword" type="password" minlength="6" autocomplete="new-password" required /></label>
-          <label class="field"><span>Invite code</span><input id="adminInviteCode" type="password" autocomplete="off" required /></label>
+          <label class="field"><span class="invite-key-label">Invite key</span><input id="adminInviteCode" type="password" autocomplete="off" required /></label>
           <p class="auth-error" id="adminSignupError" role="alert"></p>
-          <button class="secondary-button" type="submit">Create account <span aria-hidden="true">↗</span></button>
+          <button class="secondary-button" type="submit"><span class="invite-action">Create an account</span> <span aria-hidden="true">↗</span></button>
         </form>
       </section>
       <div id="adminWorkspace" hidden>
-      <section class="admin-intro"><div class="admin-intro-top"><p class="eyebrow">PRIVATE EDITOR</p><button class="logout-button" id="adminSignOut" type="button">Log out</button></div><h1>Keep the guide<br /><em>up to date.</em></h1><p>Changes made here appear on the public guide for everyone to see.</p></section>
+      <section class="admin-intro"><div class="admin-intro-top"><h1>Keep the guide <em>up to date.</em></h1><button class="logout-button" id="adminSignOut" type="button">Log out</button></div><p>Reply privately to visitors or publish answers for everyone.</p></section>
+      <section class="admin-card mailbox" aria-labelledby="inboxTitle">
+        <div class="mail-row"><h2 id="inboxTitle" data-mail="inbox"></h2><button class="mail-refresh" type="button" id="refreshInbox" data-mail="refresh"></button></div>
+        <p role="status" id="inboxStatus"></p>
+        <div id="messages"></div>
+        <details id="olderThreads" hidden>
+          <summary><span data-mail="older"></span></summary>
+          <div id="olderMessages"></div>
+          <button type="button" class="logout-button" hidden id="moreMessages" data-mail="more"></button>
+        </details>
+      </section>
       <section class="admin-card">
         <div class="admin-card-heading"><div><p class="eyebrow">MANAGE CONTENT</p><h2>Questions &amp; answers</h2></div><a href="index.html" class="back-link">view public page ↗</a></div>
         <form id="adminForm" class="admin-form">
@@ -49,8 +60,9 @@
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js?v=2"></script>
-    <script src="admin.js?v=2"></script>
-    <script src="language.js?v=2"></script>
+    <script src="supabase-client.js?v=4"></script>
+    <script src="language.js?v=5"></script>
+    <script src="inbox.js?v=15"></script>
+    <script src="admin.js?v=6"></script>
   </body>
 </html>
