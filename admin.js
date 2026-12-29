@@ -16,7 +16,6 @@ const adminQuestion = document.querySelector('#adminQuestion');
 const adminAnswer = document.querySelector('#adminAnswer');
 const adminEntries = document.querySelector('#adminEntries');
 const adminError = document.querySelector('#adminError');
-const adminCancel = document.querySelector('#adminCancel');
 const adminFormMode = document.querySelector('#adminFormMode');
 const adminSubmit = document.querySelector('#adminSubmit');
 let adminGuideId = null;
@@ -167,8 +166,6 @@ adminEntries.addEventListener('click', async (event) => {
     }
   }
 });
-
-adminCancel.addEventListener('click', resetAdminForm);
 
 adminSignOut.addEventListener('click', async () => {
   adminSignOut.disabled = true;

@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <link rel="stylesheet" href="admin.css" />
   </head>
   <body class="admin-view">
-    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a><span class="admin-badge">EDITOR</span></header>
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a><div class="admin-header-actions"><span class="admin-badge">EDITOR</span><button class="settings-button" id="settingsButton" type="button" aria-label="Switch to Chinese">中文</button></div></header>
     <main>
       <section class="admin-auth" id="adminAuth" aria-labelledby="adminAuthTitle">
         <p class="eyebrow">ADMINISTRATOR ACCESS</p>
@@ -38,7 +38,7 @@
       <section class="admin-card">
         <div class="admin-card-heading"><div><p class="eyebrow">MANAGE CONTENT</p><h2>Questions &amp; answers</h2></div><a href="index.html" class="back-link">view public page ↗</a></div>
         <form id="adminForm" class="admin-form">
-          <div class="form-topline"><span class="form-label" id="adminFormMode">NEW ENTRY</span><button class="close-form" id="adminCancel" type="button" aria-label="Cancel editing">×</button></div>
+          <div class="form-topline"><span class="form-label" id="adminFormMode">NEW ENTRY</span></div>
           <label class="field"><span>Question</span><input id="adminQuestion" type="text" maxlength="120" placeholder="What should visitors know?" required /></label>
           <label class="field"><span>Answer</span><textarea id="adminAnswer" rows="4" maxlength="500" placeholder="Write a clear, useful answer..." required></textarea></label>
           <p class="form-error" id="adminError" role="alert"></p>
@@ -51,5 +51,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js?v=2"></script>
     <script src="admin.js?v=1"></script>
+    <script src="language.js?v=2"></script>
   </body>
 </html>

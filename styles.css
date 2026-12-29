@@ -15,6 +15,9 @@ body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans
 .producer-only { display:none!important; }
 .producer-only.is-visible { display:revert!important; }
 .site-header { width:min(1160px,calc(100% - 64px)); margin:0 auto; padding:27px 0; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+.settings-button { border:1px solid var(--gold); border-radius:999px; padding:8px 13px; color:var(--ink); background:var(--white); cursor:pointer; font:10px "DM Mono",monospace; letter-spacing:.06em; transition:background .2s,color .2s; }
+.settings-button:hover,.settings-button:focus-visible { color:var(--ink); background:var(--gold); }
+.admin-header-actions { display:flex; align-items:center; gap:14px; }
 .brand { color:var(--ink); display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; letter-spacing:-.03em; }
 .brand-mark { display:grid; place-items:center; width:27px; height:27px; color:var(--paper); background:var(--ink); border-radius:50%; font-size:15px; }
 .header-note,.question-count,.eyebrow,.form-label { font-family:"DM Mono",monospace; }

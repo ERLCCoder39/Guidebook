@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body class="public-view">
     <aside class="site-sidebar" aria-label="Primary navigation">
@@ -20,6 +20,7 @@
     </aside>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Guidebook home"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a>
+      <button class="settings-button" id="settingsButton" type="button" aria-label="Switch to Chinese">中文</button>
     </header>
     <main id="top">
       <div id="mainView">
@@ -78,5 +79,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js?v=2"></script>
     <script src="viewer.js?v=4"></script>
+    <script src="language.js?v=2"></script>
   </body>
 </html>
