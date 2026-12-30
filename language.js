@@ -10,8 +10,6 @@ const english = {
   introCopy: 'Search the guide or send us a question.',
   qaTitle: 'Common questions &amp; answers',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>Add a question</span><span class="trigger-hint">share what you know</span>',
-  showMore: 'show more',
-  showLess: 'show less',
   authEyebrow: 'TEAM ACCESS',
   authTitle: 'Sign in to manage<br><em>MRC.</em>',
   authCopy: 'Sign in as a team member to add, update, and remove information. Guests can continue browsing from the main page.',
@@ -43,8 +41,6 @@ const chinese = {
   introCopy: '搜尋指南或向我們提問。',
   qaTitle: '常見問題與答案',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>新增問題</span><span class="trigger-hint">分享你知道的資訊</span>',
-  showMore: '顯示更多',
-  showLess: '顯示較少',
   authEyebrow: '團隊登入',
   authTitle: '登入以管理<br><em>MRC。</em>',
   authCopy: '以團隊成員身分登入即可新增、修改或刪除資訊。訪客可以繼續瀏覽主頁。',
@@ -76,8 +72,6 @@ const korean = {
   introCopy: '가이드를 검색하거나 질문을 보내세요.',
   qaTitle: '일반적인 질문과 답변',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>질문 추가</span><span class="trigger-hint">알고 있는 내용을 공유하세요</span>',
-  showMore: '더 보기',
-  showLess: '간단히 보기',
   authEyebrow: '팀 액세스',
   authTitle: '관리하려면 로그인<br><em>MRC를.</em>',
   authCopy: '팀으로 로그인하면 정보를 추가, 수정 또는 삭제할 수 있습니다. 방문자는 메인 페이지를 계속 볼 수 있습니다.',
@@ -109,8 +103,6 @@ const vietnamese = {
   introCopy: 'Tìm trong hướng dẫn hoặc gửi câu hỏi cho chúng tôi.',
   qaTitle: 'Câu hỏi và câu trả lời thường gặp',
   addTrigger: '<span class="plus" aria-hidden="true">+</span><span>Thêm câu hỏi</span><span class="trigger-hint">chia sẻ điều bạn biết</span>',
-  showMore: 'xem thêm',
-  showLess: 'xem ít hơn',
   authEyebrow: 'QUYỀN TRUY CẬP NHÓM',
   authTitle: 'Đăng nhập để quản lý<br><em>MRC.</em>',
   authCopy: 'Đăng nhập với tư cách thành viên nhóm để thêm, cập nhật hoặc xóa thông tin. Khách vẫn có thể xem trang chính.',
@@ -153,7 +145,6 @@ function applyLanguage() {
   setText('.intro-copy', copy.introCopy);
   setText('#qa-title', copy.qaTitle);
   setText('#addTrigger', copy.addTrigger);
-  setText('#showMore span', copy.showMore);
   setText('.auth-view .eyebrow', copy.authEyebrow);
   setText('#authTitle', copy.authTitle);
   setText('.auth-copy', copy.authCopy);

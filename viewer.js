@@ -2,10 +2,8 @@ const viewerSupabase = window.guideSupabase;
 const viewerEntries = document.querySelector('#entries');
 const viewerSearch = document.querySelector('#searchInput');
 const viewerNoResults = document.querySelector('#noResults');
-const viewerShowMore = document.querySelector('#showMore');
 let viewerData = [];
 let viewerDisplayData = [];
-let viewerShowAll = false;
 let viewerGuideId = null;
 let viewerRealtimeChannel = null;
 let viewerSnapshot = '';
@@ -16,9 +14,8 @@ function renderViewerEntries() {
   const matches = viewerDisplayData.filter((entry) => !keyword || entry.question.toLowerCase().includes(keyword));
   const hasMany = matches.length >= 4;
   viewerEntries.classList.toggle('has-many', hasMany);
-  const visible = viewerShowAll || hasMany ? matches : matches.slice(0, 3);
   viewerEntries.replaceChildren();
-  visible.forEach((entry, index) => {
+  matches.forEach((entry) => {
     const article = document.createElement('article');
     const isOpen = expandedViewerEntries.has(entry.id);
     article.className = `qa-entry${isOpen ? ' is-open' : ''}`;
@@ -33,9 +30,6 @@ function renderViewerEntries() {
     viewerEntries.append(article);
   });
   viewerNoResults.hidden = matches.length > 0 || !keyword;
-  viewerShowMore.hidden = matches.length <= 3;
-  viewerShowMore.querySelector('span').textContent = viewerShowAll ? 'show less' : 'show more';
-  viewerShowMore.querySelector('.show-more-arrow').textContent = viewerShowAll ? '↑' : '↓';
 }
 
 async function loadViewerEntries() {
@@ -48,7 +42,6 @@ async function loadViewerEntries() {
   viewerSnapshot = nextSnapshot;
   viewerData = data || [];
   viewerDisplayData = viewerData;
-  viewerShowAll = viewerData.length >= 4;
   renderViewerEntries();
   if (!viewerRealtimeChannel) {
     viewerRealtimeChannel = viewerSupabase
@@ -71,6 +64,5 @@ window.setViewerLanguage = async (language) => {
   renderViewerEntries();
 };
 
-viewerSearch.addEventListener('input', () => { viewerShowAll = false; renderViewerEntries(); });
-viewerShowMore.addEventListener('click', () => { viewerShowAll = !viewerShowAll; renderViewerEntries(); });
+viewerSearch.addEventListener('input', renderViewerEntries);
 loadViewerEntries();
