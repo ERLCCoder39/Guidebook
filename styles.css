@@ -152,6 +152,8 @@ main { width:min(1000px,calc(100% - 64px)); margin:0 auto; }
 .mailbox summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0; cursor:pointer; font-weight:600; }
 .mailbox summary::-webkit-details-marker { display:none; }
 .mailbox summary::after { content:'+'; flex:none; width:30px; border-radius:50%; text-align:center; background:var(--accent); font:20px/30px "DM Sans",sans-serif; }
+.visitor-mail > details > summary { cursor:default; }
+.visitor-mail > details > summary::after { cursor:pointer; }
 .mailbox details[open]>summary::after, .mailbox[open]>summary::after { content:'−'; }
 .mailbox form { display:grid; gap:14px; justify-items:start; padding-bottom:20px; }
 .mailbox .field { width:100%; }

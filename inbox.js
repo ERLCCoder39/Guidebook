@@ -383,8 +383,10 @@ const inbox = (() => {
   const overflow = byId('olderMessages');
   const allCards = () => [...list.children, ...overflow.children];
   function displayCards(cards) {
+    list.classList.toggle('has-multiple', cards.length >= 2);
     list.replaceChildren(...cards.slice(0, 1));
     overflow.replaceChildren(...cards.slice(1));
+    overflow.classList.toggle('has-multiple', cards.length >= 2);
     older.hidden = cards.length <= 1 && more.hidden;
     if (older.hidden) older.open = false;
   }

@@ -34,7 +34,7 @@
 .admin-card .eyebrow { margin-bottom:6px; }
 .admin-form { padding:20px; border-radius:12px; background:#edf4fc; }
 .admin-form .field,.admin-form button { margin-top:15px; }
-.admin-entries { margin-top:10px; }
+.admin-entries { max-height:min(620px,60vh); margin-top:10px; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 .admin-entry { display:flex; flex-direction:column; gap:12px; padding:20px 0; overflow-wrap:anywhere; }
 .admin-entry + .admin-entry,#olderThreads { border-top:1px solid var(--line); }
 .admin-entry h3 { margin:0 0 7px; font-size:16px; }
@@ -54,6 +54,8 @@
 .mailbox .thread-delete { padding:7px 12px; }
 .mailbox .mail-thread { padding:18px; }
 .mailbox .mail-thread form { padding-bottom:0; }
+#messages,#olderMessages { overflow:visible; }
+#messages.has-multiple,#olderMessages.has-multiple { max-height:min(620px,60vh); overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 #olderThreads summary { padding:16px 0 0; }
 @media(max-width:960px) {
   .admin-columns { grid-template-columns:minmax(0,1fr); }
