@@ -55,6 +55,17 @@ const inbox = (() => {
   translate();
   document.addEventListener('languagechange', translate);
 
+  // Keep the visitor accordions consistent with the Q&A entries: mouse users
+  // must click the right-side disclosure control, while keyboard activation
+  // on the summary remains available for accessibility.
+  document.querySelectorAll('.visitor-mail > details > summary').forEach(summary => {
+    summary.addEventListener('click', event => {
+      if (event.detail === 0) return;
+      const rect = summary.getBoundingClientRect();
+      if (event.clientX < rect.right - 52) event.preventDefault();
+    });
+  });
+
   function handle(form, status, action) {
     form.addEventListener('submit', async event => {
       event.preventDefault();
