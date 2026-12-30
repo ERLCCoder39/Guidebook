@@ -145,7 +145,7 @@ function renderAdminEntries() {
     const item = document.createElement('article');
     item.className = 'admin-entry';
     item.dataset.id = entry.id;
-    item.innerHTML = `<div><h3>${String(index + 1).padStart(2, '0')} · </h3><p></p></div><div class="admin-entry-actions"><button class="admin-edit" type="button">edit</button><button class="admin-delete" type="button">delete</button></div>`;
+    item.innerHTML = `<div><h3>• </h3><p></p></div><div class="admin-entry-actions"><button class="admin-edit" type="button">edit</button><button class="admin-delete" type="button">delete</button></div>`;
     item.querySelector('h3').append(document.createTextNode(entry.question));
     item.querySelector('p').textContent = entry.answer;
     adminEntries.append(item);

@@ -19,7 +19,7 @@ function renderViewerEntries() {
     const article = document.createElement('article');
     const isOpen = expandedViewerEntries.has(entry.id);
     article.className = `qa-entry${isOpen ? ' is-open' : ''}`;
-    article.innerHTML = `<div class="entry-number">${String(index + 1).padStart(2, '0')}</div><div class="entry-content"><h3></h3><div class="entry-answer" ${isOpen ? '' : 'aria-hidden="true"'}><p class="answer-text"></p></div></div><div class="entry-actions"><button class="entry-toggle" type="button" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Hide' : 'Show'} answer">${isOpen ? '−' : '+'}</button></div>`;
+    article.innerHTML = `<div class="entry-number" aria-hidden="true">•</div><div class="entry-content"><h3></h3><div class="entry-answer" ${isOpen ? '' : 'aria-hidden="true"'}><p class="answer-text"></p></div></div><div class="entry-actions"><button class="entry-toggle" type="button" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Hide' : 'Show'} answer">${isOpen ? '−' : '+'}</button></div>`;
     article.querySelector('h3').textContent = entry.question;
     article.querySelector('.answer-text').textContent = entry.answer;
     article.querySelector('.entry-toggle').addEventListener('click', () => {
