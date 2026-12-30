@@ -325,9 +325,18 @@ const inbox = (() => {
       // Poll only the currently opened private thread so an admin reply appears
       // without requiring the visitor to refresh the page.
       threadPoll = setInterval(async () => {
-        if (!panel.open || receipt.value !== ticket) return;
+        if (receipt.value !== ticket) return;
         const { data: latest } = await client.rpc('inbox_thread', {ticket});
-        if (!latest || receipt.value !== ticket) return;
+        if (receipt.value !== ticket) return;
+        if (!latest) {
+          if (threadPoll) clearInterval(threadPoll);
+          threadPoll = null;
+          remember(ticket, true);
+          thread.replaceChildren();
+          receipt.value = '';
+          label(reply, 'deleted');
+          return;
+        }
         const currentDraft = thread.querySelector('textarea')?.value || '';
         const oldState = JSON.stringify(data);
         const newState = JSON.stringify(latest);
@@ -341,7 +350,7 @@ const inbox = (() => {
         });
         const draft = thread.querySelector('textarea');
         if (draft) draft.value = currentDraft;
-      }, 5000);
+      }, 3000);
     }
     readSaved();
     renderPicker();
@@ -354,9 +363,9 @@ const inbox = (() => {
   const overflow = byId('olderMessages');
   const allCards = () => [...list.children, ...overflow.children];
   function displayCards(cards) {
-    list.replaceChildren(...cards.slice(0, 2));
-    overflow.replaceChildren(...cards.slice(2));
-    older.hidden = cards.length <= 2 && more.hidden;
+    list.replaceChildren(...cards.slice(0, 1));
+    overflow.replaceChildren(...cards.slice(1));
+    older.hidden = cards.length <= 1 && more.hidden;
     if (older.hidden) older.open = false;
   }
   const refresh = byId('refreshInbox');
@@ -364,6 +373,10 @@ const inbox = (() => {
   const status = byId('inboxStatus');
   let generation = 0;
   let active = false;
+  let inboxPoll = null;
+  let inboxChannel = null;
+  let knownInboxIds = new Set();
+  let inboxHasLoaded = false;
   const depthKey = 'guidebook.inboxDepth';
   let pageSize = 20;
   try {
@@ -394,6 +407,11 @@ const inbox = (() => {
         .order('created_at', {ascending:false}).order('id').range(0, limit);
       if (request !== generation) return;
       if (error) throw error;
+      const currentIds = new Set(data.map(row => row.id));
+      const newMessageArrived = inboxHasLoaded && data.some(row => !knownInboxIds.has(row.id));
+      const conversationRemoved = inboxHasLoaded && [...knownInboxIds].some(id => !currentIds.has(id));
+      knownInboxIds = currentIds;
+      inboxHasLoaded = true;
       pageSize = limit;
       try { sessionStorage.setItem(depthKey, String(limit)); } catch { /* Keep the in-memory page size. */ }
       const existing = new Map(allCards().map(el => [el.dataset.id, el]));
@@ -407,7 +425,9 @@ const inbox = (() => {
       const drafts = data.length > limit ? [...existing.values()].filter(el => el.querySelector('textarea')?.value && !rows.some(row => row.dataset.id === el.dataset.id)) : [];
       more.hidden = data.length <= limit;
       displayCards([...rows, ...drafts]);
-      label(status, list.children.length ? '' : 'empty');
+      if (newMessageArrived) status.textContent = 'New visitor message received.';
+      else if (conversationRemoved) status.textContent = 'A conversation was deleted.';
+      else label(status, list.children.length ? '' : 'empty');
     } catch (error) {
       if (request === generation) label(status, error?.code === 'PGRST205' ? 'setup' : 'error');
     } finally {
@@ -418,6 +438,12 @@ const inbox = (() => {
   more.onclick = () => load(true);
   function close() {
     generation++;
+    if (inboxPoll) clearInterval(inboxPoll);
+    inboxPoll = null;
+    if (inboxChannel) client.removeChannel(inboxChannel);
+    inboxChannel = null;
+    knownInboxIds = new Set();
+    inboxHasLoaded = false;
     pageSize = 20;
     try { sessionStorage.removeItem(depthKey); } catch { /* Storage can be disabled. */ }
     active = false;
@@ -426,5 +452,19 @@ const inbox = (() => {
     label(status, '');
   }
   client.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT') close(); });
-  return {open() { if (!active) { active = true; load(); } }, close};
+  return {
+    open() {
+      if (active) return;
+      active = true;
+      load();
+      inboxChannel = client
+        .channel('admin-inbox-updates')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'visitor_messages' }, () => load())
+        .subscribe();
+      inboxPoll = setInterval(() => {
+        if (active) load();
+      }, 3000);
+    },
+    close
+  };
 })();

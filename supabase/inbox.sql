@@ -12,6 +12,21 @@ alter table public.visitor_messages enable row level security;
 revoke all on public.visitor_messages from public, anon, authenticated;
 grant select, update(reply) on public.visitor_messages to authenticated;
 
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication p
+    join pg_publication_rel r on r.prpubid = p.oid
+    join pg_class c on c.oid = r.prrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where p.pubname = 'supabase_realtime'
+      and n.nspname = 'public'
+      and c.relname = 'visitor_messages'
+  ) then
+    alter publication supabase_realtime add table public.visitor_messages;
+  end if;
+end $$;
+
 create policy inbox_read on public.visitor_messages for select to authenticated
   using (exists (select 1 from public.profiles where id = auth.uid() and role = 'producer'));
 create policy inbox_reply on public.visitor_messages for update to authenticated

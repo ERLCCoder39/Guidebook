@@ -51,6 +51,12 @@ async function loadViewerEntries() {
   }
 }
 
+// Realtime handles instant updates when enabled; this fallback keeps the
+// visitor page current even when the Realtime publication has not been added.
+setInterval(() => {
+  if (!document.hidden) loadViewerEntries();
+}, 3000);
+
 window.setViewerLanguage = async (language) => {
   // Q&A content remains in its original language. Visitors can use their
   // browser's built-in page translation when they want to translate it.

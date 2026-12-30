@@ -21,6 +21,8 @@ const adminEntries = document.querySelector('#adminEntries');
 const adminError = document.querySelector('#adminError');
 const adminFormMode = document.querySelector('#adminFormMode');
 const adminSubmit = document.querySelector('#adminSubmit');
+const mostAskedContent = document.querySelector('#mostAskedContent');
+const refreshMostAsked = document.querySelector('#refreshMostAsked');
 let adminGuideId = null;
 let adminEditingId = null;
 let adminData = [];
@@ -62,6 +64,7 @@ async function getAdminSession() {
 
 async function loadAdminGuide() {
   inbox.open();
+  loadMostAskedQuestion();
   const { data: guides, error: guideError } = await adminSupabase.from('guides').select('id').eq('slug', 'main').limit(1);
   const guide = guides?.[0];
   if (guideError || !guide) {
@@ -75,6 +78,66 @@ async function loadAdminGuide() {
   adminDisplayData = adminData;
   renderAdminEntries();
 }
+
+const ignoredQuestionWords = new Set(['a', 'an', 'and', 'are', 'can', 'do', 'does', 'for', 'how', 'i', 'is', 'it', 'me', 'my', 'of', 'on', 'the', 'to', 'what', 'when', 'where', 'which', 'who', 'why', 'you', 'your']);
+
+function questionTokens(text) {
+  return new Set(text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(word => word.length > 1 && !ignoredQuestionWords.has(word)));
+}
+
+function questionSimilarity(first, second) {
+  const shared = [...first].filter(word => second.has(word)).length;
+  const union = new Set([...first, ...second]).size;
+  return { shared, score: union ? shared / union : 0 };
+}
+
+async function loadMostAskedQuestion() {
+  if (!mostAskedContent) return;
+  const { data, error } = await adminSupabase.from('visitor_messages').select('message, kind').eq('kind', 'question').limit(1000);
+  if (error) {
+    mostAskedContent.innerHTML = '<p class="most-asked-empty">Visitor questions are not available yet.</p>';
+    return;
+  }
+  const clusters = [];
+  (data || []).forEach(row => {
+    const tokens = questionTokens(row.message || '');
+    if (!tokens.size) return;
+    let best = null;
+    clusters.forEach(cluster => {
+      const similarity = questionSimilarity(tokens, cluster.tokens);
+      const minimumTokens = Math.min(tokens.size, cluster.tokens.size);
+      const matches = minimumTokens === 1
+        ? similarity.shared === 1
+        : similarity.shared >= 2 && similarity.score >= 0.5;
+      if (matches && (!best || similarity.score > best.score)) best = {...similarity, cluster};
+    });
+    if (best) {
+      best.cluster.count += 1;
+      if (tokens.size > best.cluster.tokens.size) {
+        best.cluster.tokens = tokens;
+        best.cluster.question = row.message;
+      }
+    } else {
+      clusters.push({question: row.message, tokens, count: 1});
+    }
+  });
+  clusters.sort((first, second) => second.count - first.count);
+  const top = clusters[0];
+  if (!top || top.count < 2) {
+    mostAskedContent.innerHTML = '<p class="most-asked-empty">Not enough repeated questions yet.</p>';
+    return;
+  }
+  mostAskedContent.replaceChildren();
+  const question = document.createElement('p');
+  question.className = 'most-asked-question';
+  question.textContent = top.question;
+  const count = document.createElement('p');
+  count.className = 'most-asked-count';
+  count.textContent = `Asked ${top.count} times`;
+  mostAskedContent.append(question, count);
+}
+
+refreshMostAsked?.addEventListener('click', loadMostAskedQuestion);
 
 function renderAdminEntries() {
   adminEntries.replaceChildren();

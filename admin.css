@@ -15,7 +15,9 @@
 .admin-auth button { width:100%; }
 .auth-error:empty,.form-error:empty { display:none; }
 .admin-view .field>span { font-size:13px; }
-#adminWorkspace { display:grid; gap:24px; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start; }
+#adminWorkspace { display:block; }
+.admin-columns { display:grid; gap:24px; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start; }
+.admin-left-column,.admin-right-column { display:grid; gap:24px; align-content:start; min-width:0; }
 .admin-intro { grid-column:1/-1; padding:42px 0 12px; }
 .admin-intro-top,.admin-card-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
 .logout-button,.secondary-button,.admin-entry-actions button,.back-link { padding:9px 13px; border:1px solid var(--line); border-radius:8px; color:#28476d; background:white; cursor:pointer; font:600 13px "DM Sans",sans-serif; text-decoration:none; }
@@ -23,6 +25,10 @@
 .logout-button:hover,.secondary-button:hover,.admin-entry-actions button:hover,.back-link:hover { background:var(--paper); border-color:#91a9c8; }
 .admin-card { min-width:0; padding:clamp(20px,2.3vw,30px); border:1px solid var(--line); border-radius:16px; background:white; box-shadow:var(--shadow); }
 .admin-card.mailbox { margin:0; }
+.most-asked-card { min-height:190px; }
+.most-asked-question { margin:8px 0 12px; font:500 22px/1.35 "Playfair Display",serif; overflow-wrap:anywhere; }
+.most-asked-count { margin:0; color:#41618b; font:500 12px "DM Mono",monospace; letter-spacing:.06em; text-transform:uppercase; }
+.most-asked-empty { margin:18px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }
 .admin-card-heading { margin-bottom:22px; }
 .admin-card-heading h2,.admin-card h2 { margin:0; font:500 28px/1.2 "Playfair Display",serif; letter-spacing:-.035em; }
 .admin-card .eyebrow { margin-bottom:6px; }
@@ -50,7 +56,7 @@
 .mailbox .mail-thread form { padding-bottom:0; }
 #olderThreads summary { padding:16px 0 0; }
 @media(max-width:960px) {
-  #adminWorkspace { grid-template-columns:minmax(0,1fr); }
+  .admin-columns { grid-template-columns:minmax(0,1fr); }
   .admin-view main { max-width:740px; }
 }
 @media(max-width:650px) {
