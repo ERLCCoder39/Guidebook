@@ -14,7 +14,9 @@ const expandedViewerEntries = new Set();
 function renderViewerEntries() {
   const keyword = viewerSearch.value.trim().toLowerCase();
   const matches = viewerDisplayData.filter((entry) => !keyword || entry.question.toLowerCase().includes(keyword));
-  const visible = viewerShowAll ? matches : matches.slice(0, 3);
+  const hasMany = matches.length >= 4;
+  viewerEntries.classList.toggle('has-many', hasMany);
+  const visible = viewerShowAll || hasMany ? matches : matches.slice(0, 3);
   viewerEntries.replaceChildren();
   visible.forEach((entry, index) => {
     const article = document.createElement('article');
@@ -46,6 +48,7 @@ async function loadViewerEntries() {
   viewerSnapshot = nextSnapshot;
   viewerData = data || [];
   viewerDisplayData = viewerData;
+  viewerShowAll = viewerData.length >= 4;
   renderViewerEntries();
   if (!viewerRealtimeChannel) {
     viewerRealtimeChannel = viewerSupabase
