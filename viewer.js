@@ -8,6 +8,7 @@ let viewerDisplayData = [];
 let viewerShowAll = false;
 let viewerGuideId = null;
 let viewerRealtimeChannel = null;
+let viewerSnapshot = '';
 const expandedViewerEntries = new Set();
 
 function renderViewerEntries() {
@@ -40,6 +41,9 @@ async function loadViewerEntries() {
   if (!guide) return;
   viewerGuideId = guide.id;
   const { data } = await viewerSupabase.from('qa_entries').select('id, question, answer, sort_order, created_at').eq('guide_id', guide.id).order('sort_order').order('created_at');
+  const nextSnapshot = JSON.stringify(data || []);
+  if (viewerSnapshot === nextSnapshot) return;
+  viewerSnapshot = nextSnapshot;
   viewerData = data || [];
   viewerDisplayData = viewerData;
   renderViewerEntries();

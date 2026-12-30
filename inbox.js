@@ -397,6 +397,7 @@ const inbox = (() => {
   let inboxChannel = null;
   let knownInboxIds = new Set();
   let inboxHasLoaded = false;
+  let lastInboxSnapshot = '';
   const depthKey = 'guidebook.inboxDepth';
   let pageSize = 20;
   try {
@@ -420,7 +421,7 @@ const inbox = (() => {
     const request = ++generation;
     const scrollTop = window.scrollY;
     refresh.disabled = more.disabled = true;
-    label(status, 'loading');
+    if (!inboxHasLoaded || append) label(status, 'loading');
     const limit = append ? pageSize + 20 : pageSize;
     try {
       const {data, error} = await client.from('visitor_messages').select('id,kind,message,reply,created_at,followups,reply_code')
@@ -428,6 +429,9 @@ const inbox = (() => {
         .order('created_at', {ascending:false}).order('id').range(0, limit);
       if (request !== generation) return;
       if (error) throw error;
+      const snapshot = JSON.stringify(data);
+      if (!append && inboxHasLoaded && snapshot === lastInboxSnapshot) return;
+      lastInboxSnapshot = snapshot;
       const currentIds = new Set(data.map(row => row.id));
       const newMessageArrived = inboxHasLoaded && data.some(row => !knownInboxIds.has(row.id));
       const conversationRemoved = inboxHasLoaded && [...knownInboxIds].some(id => !currentIds.has(id));
@@ -466,6 +470,7 @@ const inbox = (() => {
     inboxChannel = null;
     knownInboxIds = new Set();
     inboxHasLoaded = false;
+    lastInboxSnapshot = '';
     pageSize = 20;
     try { sessionStorage.removeItem(depthKey); } catch { /* Storage can be disabled. */ }
     active = false;
