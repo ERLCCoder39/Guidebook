@@ -4,18 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guidebook editor</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=19" />
-    <link rel="stylesheet" href="admin.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=22" />
+    <link rel="stylesheet" href="admin.css?v=11" />
   </head>
   <body class="admin-view">
-    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a><div class="admin-header-actions"><div class="partner-logo" aria-label="Manhattan Regional Center"><span class="partner-flag"><img src="assets/manhattan-regional.png" alt="" /></span><span class="partner-wordmark">ManhattanRegional<small>CENTER</small></span></div><span class="admin-badge">EDITOR</span><button class="settings-button" id="settingsButton" type="button" aria-label="Switch to Chinese">中文</button></div></header>
+    <header class="site-header"><a class="partner-logo header-partner-logo" href="https://ny-eb5.com/" aria-label="Manhattan Regional Center"><span class="partner-flag"><img src="assets/manhattan-regional.png" alt="" /></span><span class="partner-wordmark">ManhattanRegional<small>CENTER</small></span></a><div class="admin-header-actions"><span class="admin-badge">EDITOR</span><details class="language-picker"><summary class="settings-button" id="settingsButton">Language</summary><div class="language-menu"><button type="button" class="language-option" data-language="en">English</button><button type="button" class="language-option" data-language="zh">中文</button><button type="button" class="language-option" data-language="ko">한국어</button><button type="button" class="language-option" data-language="vi">Tiếng Việt</button></div></details></div></header>
     <main>
       <section class="admin-auth" id="adminAuth" aria-labelledby="adminAuthTitle">
-        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
-        <h1 id="adminAuthTitle">Sign in to edit<br /><em>your guide.</em></h1>
+        <p class="eyebrow">TEAM ACCESS</p>
+        <h1 id="adminAuthTitle">Sign in to edit<br /><em>MRC.</em></h1>
         <p>Your account stays active. You stay signed in for this tab only.</p>
         <form id="adminAuthForm" class="auth-form">
           <label class="field"><span>Email</span><input id="adminEmail" type="email" autocomplete="email" required /></label>
@@ -35,7 +36,7 @@
         </form>
       </section>
       <div id="adminWorkspace" hidden>
-      <section class="admin-intro"><div class="admin-intro-top"><h1>Keep the guide <em>up to date.</em></h1><button class="logout-button" id="adminSignOut" type="button">Log out</button></div><p>Reply privately to visitors or publish answers for everyone.</p></section>
+      <section class="admin-intro"><div class="admin-intro-top"><h1>Keep MRC <em>up to date.</em></h1><button class="logout-button" id="adminSignOut" type="button">Log out</button></div><p>Reply privately to visitors or publish answers for everyone.</p></section>
       <div class="admin-columns">
       <div class="admin-left-column">
       <section class="admin-card mailbox" aria-labelledby="inboxTitle">
@@ -49,7 +50,7 @@
         </details>
       </section>
       <section class="admin-card most-asked-card" aria-labelledby="mostAskedTitle">
-        <div class="admin-card-heading"><div><p class="eyebrow">VISITOR INSIGHT</p><h2 id="mostAskedTitle">Most asked question</h2></div><button class="mail-refresh" type="button" id="refreshMostAsked" aria-label="Refresh most asked question">↻</button></div>
+        <div class="admin-card-heading"><div><p class="eyebrow">VISITOR INSIGHT</p><h2 id="mostAskedTitle">Most asked question</h2></div><button class="mail-refresh" type="button" id="refreshMostAsked" aria-label="Refresh most asked question"></button></div>
         <div id="mostAskedContent" role="status" aria-live="polite"><p class="most-asked-empty">Looking for repeated questions…</p></div>
       </section>
       </div>
@@ -71,8 +72,8 @@
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js?v=4"></script>
-    <script src="language.js?v=5"></script>
-    <script src="inbox.js?v=20"></script>
+    <script src="language.js?v=8"></script>
+    <script src="inbox.js?v=23"></script>
     <script src="admin.js?v=7"></script>
   </body>
 </html>

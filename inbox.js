@@ -3,10 +3,10 @@ const inbox = (() => {
   const client = window.guideSupabase;
   const labels = {
     conversation: ['Conversation','對話','대화','Cuộc trò chuyện'],
-    adminReply: ['Admin reply','管理員回覆','관리자 답변','Phản hồi của quản trị viên'],
-    waiting: ['Waiting for an admin reply','等待管理員回覆','관리자 답변을 기다리는 중','Đang chờ quản trị viên phản hồi'],
+    adminReply: ['Team reply','團隊回覆','팀 답변','Phản hồi của đội ngũ'],
+    waiting: ['Waiting for a team reply','等待團隊回覆','팀 답변을 기다리는 중','Đang chờ đội ngũ phản hồi'],
     threads: ['My conversations','我的對話','내 대화','Cuộc trò chuyện của tôi'],
-    answered: ['Admin replied','管理員已回覆','관리자 답변 완료','Đã phản hồi'],
+    answered: ['Team replied','團隊已回覆','팀 답변 완료','Đã được đội ngũ phản hồi'],
     needsReply: ['Needs reply','待回覆','답변 필요','Cần trả lời'],
     delete: ['Delete','刪除','삭제','Xóa'],
     saved: ['Saved conversations on this browser','此瀏覽器已儲存的對話','이 브라우저에 저장된 대화','Cuộc trò chuyện đã lưu trên trình duyệt này'],
@@ -15,14 +15,14 @@ const inbox = (() => {
     ask: ["Don't see your question?", '找不到您的問題嗎？', '찾으시는 질문이 없나요?', 'Bạn không thấy câu hỏi của mình?'],
     unsaved: ['This browser could not save your code. Keep a copy.','此瀏覽器無法儲存查詢碼，請自行保存。','이 브라우저에서 코드를 저장하지 못했습니다. 따로 보관하세요.','Trình duyệt không thể lưu mã. Hãy giữ một bản sao.'],
     title: ['Questions or Suggestions','問題或建議','질문 또는 제안','Câu hỏi hoặc góp ý'],
-    replyNote: ['An admin will reply as soon as possible.', '管理員會盡快回覆您。', '관리자가 최대한 빨리 답변해 드리겠습니다.', 'Quản trị viên sẽ phản hồi sớm nhất có thể.'],
+    replyNote: ['Our team will reply as soon as possible.', '我們的團隊會盡快回覆您。', '저희 팀이 최대한 빨리 답변해 드리겠습니다.', 'Đội ngũ của chúng tôi sẽ phản hồi sớm nhất có thể.'],
     answer: ['Answer','答案','답변','Câu trả lời'],
     message: ['Your message','留言內容','메시지','Tin nhắn'],
-    send: ['Send to admin ↗','傳送給管理員 ↗','관리자에게 보내기 ↗','Gửi cho quản trị viên ↗'],
+    send: ['Send message ↗','傳送訊息 ↗','메시지 보내기 ↗','Gửi tin nhắn ↗'],
     sent: ["Sent. Keep this code private.","已傳送。請妥善保管查詢碼。","전송했습니다. 코드를 안전하게 보관하세요.","Đã gửi. Hãy giữ bí mật mã này."],
     code: ['Private reply code','私人查詢碼','비공개 답변 코드','Mã phản hồi riêng'],
     check: ["Open conversation","查看對話","대화 열기","Mở cuộc trò chuyện"],
-    pending: ["Waiting for admin","等待管理員回覆","관리자 답변 대기 중","Chờ quản trị viên"],
+    pending: ["Waiting for team","等待團隊回覆","팀 답변 대기 중","Chờ đội ngũ"],
     invalid: ['Code not found. Check the code and try again.','找不到查詢碼，請確認後重試。','코드를 확인하고 다시 시도하세요.','Không tìm thấy mã. Hãy kiểm tra lại.'],
     inbox: ['Visitor inbox','訪客留言','방문자 메시지','Hộp thư khách'],
     refresh: ['Refresh','重新整理','새로고침','Làm mới'],
@@ -33,14 +33,14 @@ const inbox = (() => {
     reply: ['Private reply','私人回覆','비공개 답변','Phản hồi riêng'],
     respond: ["Send reply ↗","傳送回覆 ↗","답장 보내기 ↗","Gửi phản hồi ↗"],
     conflict: ['New messages arrived. Check the conversation again before continuing.','有新留言，請重新查看對話。','새 메시지가 있습니다. 대화를 다시 확인하세요.','Có tin mới. Hãy xem lại cuộc trò chuyện.'],
-    staff: ['Admin','管理員','관리자','Quản trị viên'],
+    staff: ['Team','團隊','팀','Đội ngũ'],
     visitor: ['Visitor','訪客','방문자','Khách'],
     remove: ['Delete conversation','刪除對話','대화 삭제','Xóa cuộc trò chuyện'],
     sure: ['Are you sure?', '確定要刪除嗎？', '정말 삭제하시겠어요?', 'Bạn có chắc không?'],
     cancel: ['Cancel', '取消', '취소', 'Hủy'],
     confirm: ['This will permanently delete the entire conversation for both you and the other person. You can’t undo this.', '這會永久刪除雙方的整段對話。此操作無法復原。', '양쪽에서 대화 전체가 영구 삭제됩니다. 복구할 수 없습니다.', 'Toàn bộ cuộc trò chuyện sẽ bị xóa vĩnh viễn cho cả hai bên. Không thể hoàn tác.'],
     deleted: ['Conversation deleted for both sides.','雙方的對話已刪除。','양쪽에서 대화가 삭제되었습니다.','Đã xóa cuộc trò chuyện cho cả hai bên.'],
-    follow: ['Reply to admin','回覆管理員','관리자에게 답장','Trả lời quản trị viên'],
+    follow: ['Reply to our team','回覆我們的團隊','팀에 답장','Trả lời đội ngũ'],
     error: ['Unable to connect. Please try again later.','無法連線，請稍後再試。','연결할 수 없습니다. 나중에 다시 시도하세요.','Không thể kết nối. Vui lòng thử lại sau.'],
     blank: ['Enter a message first.','請先輸入內容。','내용을 입력하세요.','Hãy nhập nội dung.'],
     loading: ['Working…','處理中…','처리 중…','Đang xử lý…']
@@ -227,8 +227,10 @@ const inbox = (() => {
     }
     function readSaved() {
       try {
-        const stored = JSON.parse(localStorage.getItem(key) || '[]');
-        if (Array.isArray(stored)) codes = stored.filter(c => typeof c === 'string' && c && normalize(c) === c);
+        const local = JSON.parse(localStorage.getItem(key) || '[]');
+        const session = JSON.parse(sessionStorage.getItem(key) || '[]');
+        const stored = [...(Array.isArray(local) ? local : []), ...(Array.isArray(session) ? session : [])];
+        codes = [...new Set(stored)].filter(c => typeof c === 'string' && c && normalize(c) === c);
       } catch { showStorageWarning(); }
     }
     function renderPicker() {
@@ -240,7 +242,11 @@ const inbox = (() => {
       readSaved();
       codes = codes.filter(value => value !== code);
       if (!remove) codes.unshift(code);
-      try { localStorage.setItem(key, JSON.stringify(codes)); }
+      try {
+        const saved = JSON.stringify(codes);
+        localStorage.setItem(key, saved);
+        sessionStorage.setItem(key, saved);
+      }
       catch { showStorageWarning(); }
       renderPicker();
     }
@@ -256,7 +262,10 @@ const inbox = (() => {
       const prompt = document.createElement('span');
       label(prompt, 'forgetConfirm');
       if (!window.confirm(prompt.textContent)) return;
-      try { localStorage.removeItem(key); }
+      try {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+      }
       catch { showStorageWarning(); }
       codes = [];
       renderPicker();
@@ -398,6 +407,7 @@ const inbox = (() => {
   }
   async function load(append = false) {
     const request = ++generation;
+    const scrollTop = window.scrollY;
     refresh.disabled = more.disabled = true;
     label(status, 'loading');
     const limit = append ? pageSize + 20 : pageSize;
@@ -428,6 +438,7 @@ const inbox = (() => {
       if (newMessageArrived) status.textContent = 'New visitor message received.';
       else if (conversationRemoved) status.textContent = 'A conversation was deleted.';
       else label(status, list.children.length ? '' : 'empty');
+      window.scrollTo({top: scrollTop, left: 0, behavior: 'auto'});
     } catch (error) {
       if (request === generation) label(status, error?.code === 'PGRST205' ? 'setup' : 'error');
     } finally {

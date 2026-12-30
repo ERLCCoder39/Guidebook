@@ -5,27 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A simple, shared space for the questions people ask most." />
     <title>Guidebook — Helpful Q&A</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="styles.css?v=22" />
   </head>
   <body class="public-view">
     <aside class="site-sidebar" aria-label="Primary navigation">
       <a class="sidebar-brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a>
       <nav class="sidebar-nav">
         <button class="sidebar-link active" id="mainNav" type="button"><span class="nav-icon">⌂</span> Main page</button>
-        <button class="sidebar-link" id="signInNav" type="button"><span class="nav-icon">↗</span> Administrator sign in</button>
+        <button class="sidebar-link" id="signInNav" type="button"><span class="nav-icon">↗</span> Sign in</button>
       </nav>
     </aside>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Guidebook home"><span class="brand-mark" aria-hidden="true">✳</span><span>guidebook</span></a>
-      <div class="header-actions"><div class="partner-logo" aria-label="Manhattan Regional Center"><span class="partner-flag"><img src="assets/manhattan-regional.png" alt="" /></span><span class="partner-wordmark">ManhattanRegional<small>CENTER</small></span></div><button class="settings-button" id="settingsButton" type="button" aria-label="Switch to Chinese">中文</button></div>
+      <a class="partner-logo header-partner-logo" href="https://ny-eb5.com/" aria-label="Manhattan Regional Center"><span class="partner-flag"><img src="assets/manhattan-regional.png" alt="" /></span><span class="partner-wordmark">ManhattanRegional<small>CENTER</small></span></a>
+      <div class="header-actions"><details class="language-picker"><summary class="settings-button" id="settingsButton">Language</summary><div class="language-menu"><button type="button" class="language-option" data-language="en">English</button><button type="button" class="language-option" data-language="zh">中文</button><button type="button" class="language-option" data-language="ko">한국어</button><button type="button" class="language-option" data-language="vi">Tiếng Việt</button></div></details></div>
     </header>
     <main id="top">
       <div id="mainView">
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Everything you <em>need to know.</em></h1>
+        <h1 id="page-title">Everything you need to know about MRC</h1>
         <p class="intro-copy">Search the guide or send us a question.</p>
       </section>
       <div class="search-bar" role="search">
@@ -61,7 +62,7 @@
         <summary data-mail="ask">Don't see your question?</summary>
         <form id="visitorForm">
           <label class="field"><span data-mail="message"></span><textarea id="messageBody" rows="4" maxlength="1500" aria-describedby="privacy" required></textarea></label>
-          <div class="mail-row"><p data-mail="replyNote" id="privacy">An admin will reply as soon as possible.</p><button class="submit-button" data-mail="send"></button></div>
+          <div class="mail-row"><p data-mail="replyNote" id="privacy">Our team will reply as soon as possible.</p><button class="submit-button" data-mail="send"></button></div>
           <div role="status" id="sendStatus"></div>
         </form>
         </details>
@@ -81,16 +82,16 @@
       </section>
       </div>
       <section class="auth-view" id="authView" hidden aria-labelledby="authTitle">
-        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
-        <h2 id="authTitle">Sign in to manage<br /><em>your guide.</em></h2>
-        <p class="auth-copy">Sign in as an administrator to add, update, and remove information. Guests can continue browsing from the main page.</p>
+        <p class="eyebrow">TEAM ACCESS</p>
+        <h2 id="authTitle">Sign in to manage<br /><em>MRC.</em></h2>
+        <p class="auth-copy">Sign in as a team member to add, update, and remove information. Guests can continue browsing from the main page.</p>
         <form class="auth-form" id="authForm">
           <label class="field"><span>Email</span><input id="emailInput" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
           <label class="field"><span>Password</span><span class="password-wrap"><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Your password" required /><button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password">show</button></span></label>
           <p class="auth-error" id="authError" role="alert" aria-live="polite"></p>
           <div class="auth-actions"><button class="submit-button" id="authSubmitButton" type="submit">Sign in <span aria-hidden="true">↗</span></button><button class="auth-switch" id="accountModeToggle" type="button">Create account</button></div>
         </form>
-        <div class="signed-in-state" id="signedInState" hidden><p>You are signed in as an administrator.</p><button class="modal-cancel" id="signOutButton" type="button">Sign out</button></div>
+        <div class="signed-in-state" id="signedInState" hidden><p>You are signed in as a team member.</p><button class="modal-cancel" id="signOutButton" type="button">Sign out</button></div>
       </section>
     </main>
     <div class="modal-backdrop" id="deleteModal" hidden>
@@ -101,11 +102,11 @@
         <div class="modal-actions"><button class="modal-cancel" id="modalCancel" type="button">Keep entries</button><button class="modal-confirm" id="modalConfirm" type="button">Delete all</button></div>
       </div>
     </div>
-    <footer class="site-footer"><span>Made for helpful hosts.</span><span class="footer-mark">◌</span><span>Keep exploring.</span></footer>
+    <footer class="site-footer"><span>Powered by guidebook</span><span class="footer-mark">✳</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js?v=4"></script>
     <script src="viewer.js?v=7"></script>
-    <script src="language.js?v=4"></script>
-    <script src="inbox.js?v=20"></script>
+    <script src="language.js?v=8"></script>
+    <script src="inbox.js?v=23"></script>
   </body>
 </html>
