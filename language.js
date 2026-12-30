@@ -5,7 +5,7 @@ let currentLanguage = 'en';
 const english = {
   mainNav: '<span class="nav-icon">⌂</span> Main page',
   signInNav: '<span class="nav-icon">↗</span> Sign in',
-  pageTitle: 'Everything you need to know about MRC',
+  pageTitle: 'Learn more about MRC',
   search: 'Search questions',
   introCopy: 'Search the guide or send us a question.',
   qaTitle: 'Common questions &amp; answers',
@@ -38,7 +38,7 @@ const english = {
 const chinese = {
   mainNav: '<span class="nav-icon">⌂</span> 主頁',
   signInNav: '<span class="nav-icon">↗</span> 登入',
-  pageTitle: '你需要知道的 MRC 一切',
+  pageTitle: '深入了解 MRC',
   search: '搜尋問題',
   introCopy: '搜尋指南或向我們提問。',
   qaTitle: '常見問題與答案',
@@ -71,7 +71,7 @@ const chinese = {
 const korean = {
   mainNav: '<span class="nav-icon">⌂</span> 메인 페이지',
   signInNav: '<span class="nav-icon">↗</span> 로그인',
-  pageTitle: 'MRC에 대해 알아야 할 모든 것',
+  pageTitle: 'MRC에 대해 더 알아보기',
   search: '질문 검색',
   introCopy: '가이드를 검색하거나 질문을 보내세요.',
   qaTitle: '일반적인 질문과 답변',
@@ -104,7 +104,7 @@ const korean = {
 const vietnamese = {
   mainNav: '<span class="nav-icon">⌂</span> Trang chính',
   signInNav: '<span class="nav-icon">↗</span> Đăng nhập',
-  pageTitle: 'Mọi điều bạn cần biết về MRC',
+  pageTitle: 'Tìm hiểu thêm về MRC',
   search: 'Tìm câu hỏi',
   introCopy: 'Tìm trong hướng dẫn hoặc gửi câu hỏi cho chúng tôi.',
   qaTitle: 'Câu hỏi và câu trả lời thường gặp',
